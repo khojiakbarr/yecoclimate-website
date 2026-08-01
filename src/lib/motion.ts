@@ -1,6 +1,7 @@
 "use client";
 
 import { gsap } from "gsap";
+import { ScrollToPlugin } from "gsap/ScrollToPlugin";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 /**
@@ -15,10 +16,38 @@ let registered = false;
 /** Registers GSAP plugins once, on the client. */
 export function ensureGsap(): typeof gsap {
   if (!registered && typeof window !== "undefined") {
-    gsap.registerPlugin(ScrollTrigger);
+    gsap.registerPlugin(ScrollTrigger, ScrollToPlugin);
     registered = true;
   }
   return gsap;
+}
+
+/** Offset anchor targets by the fixed header's height. */
+export const HEADER_OFFSET = 96;
+
+/**
+ * Scrolls to an element with an eased animation.
+ *
+ * ScrollTrigger forces `scroll-behavior: auto` on the document — native smooth
+ * scrolling breaks its pin and scrub maths — so in-page navigation is animated
+ * here instead, through GSAP, which stays in step with the triggers.
+ *
+ * @param target - Element to bring into view.
+ */
+export function scrollToElement(target: Element): void {
+  const gsapInstance = ensureGsap();
+
+  if (prefersReducedMotion()) {
+    target.scrollIntoView();
+    window.scrollBy(0, -HEADER_OFFSET);
+    return;
+  }
+
+  gsapInstance.to(window, {
+    duration: DURATION.long,
+    ease: EASE.inOut,
+    scrollTo: { y: target, offsetY: HEADER_OFFSET, autoKill: true },
+  });
 }
 
 export const DURATION = {

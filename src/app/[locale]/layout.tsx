@@ -9,6 +9,7 @@ import "@/app/globals.css";
 import { Footer } from "@/components/layout/footer";
 import { Header } from "@/components/layout/header";
 import { Preloader } from "@/components/motion/preloader";
+import { SmoothAnchors } from "@/components/motion/smooth-anchors";
 import {
   THEME_INIT_SCRIPT,
   ThemeProvider,
@@ -91,6 +92,7 @@ export default async function LocaleLayout({
             </a>
             <LogoSprite />
             <Preloader />
+            <SmoothAnchors />
             <Header />
             <main id="main" className="pt-18">
               {children}

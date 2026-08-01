@@ -88,8 +88,11 @@
 
 @layer base {
   html {
-    scroll-behavior: smooth;
-    /* The header is fixed; keep anchor targets clear of it. */
+    /*
+     * Deliberately not `scroll-behavior: smooth`. ScrollTrigger overrides it to
+     * `auto` anyway — native smooth scrolling desynchronises its pin and scrub
+     * maths — so anchor navigation is animated in SmoothAnchors instead.
+     */
     scroll-padding-top: 6rem;
   }
 
