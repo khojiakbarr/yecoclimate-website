@@ -8,7 +8,8 @@
     "catalogIndex": {
       "title": "Product catalogue",
       "description": "YECO CLIMATE products: residential and commercial heat pumps, heat-pump water heaters, buffer tanks and indirect boilers — with complete technical specifications."
-    }
+    },
+    "description": "Energy-efficient heat pumps for homes and business: heating, cooling and hot water in one system. R290 and R32 models, Full DC Inverter, noise from 39 dB. Installation, service and warranty."
   },
   "nav": {
     "home": "Home",
@@ -28,12 +29,12 @@
   "hero": {
     "eyebrow": "Air-to-water heat pumps",
     "title": "<accent>Heat</accent> for your home, taken from nature",
-    "subtitle": "Heating, cooling and hot water from a single unit. R290 natural refrigerant, Full DC Inverter technology and stable operation down to −25 °C.",
+    "subtitle": "Heating, cooling and hot water from a single unit. R290 and R32 models, Full DC Inverter technology and steady operation down to −38 °C depending on the model.",
     "primaryCta": "View catalogue",
     "secondaryCta": "Free consultation",
     "scroll": "Scroll",
     "badges": {
-      "eco": "R290 · GWP = 3",
+      "eco": "R290 and R32 refrigerants",
       "efficiency": "A+++ energy class",
       "quiet": "From 39 dB",
       "warranty": "Warranty and service"
@@ -111,7 +112,7 @@
         "tagline": "For houses and apartments",
         "description": "Air-to-water heat pumps running on R290 and R32 refrigerants. Heating, cooling and domestic hot water from 12 kW to 34 kW. Compatible with underfloor heating, radiators and fan coils.",
         "highlights": {
-          "ecoRefrigerant": "R290 natural refrigerant",
+          "ecoRefrigerant": "R290 and R32 refrigerants",
           "inverterSaving": "Inverter — 30% savings",
           "quiet": "From 39 dB",
           "lowTemp": "Operates at −25 °C"
@@ -183,10 +184,10 @@
     "title": "Why YECO CLIMATE",
     "lead": "Behind every unit are engineering choices proven over years of operation.",
     "items": {
-      "r290": {
-        "title": "R290 — a natural refrigerant",
-        "text": "Zero ozone depletion potential (ODP = 0) and a global warming potential of just 3 — 99% lower than traditional refrigerants. Complies with the EN378 safety standard and F-Gas requirements.",
-        "metric": "GWP = 3"
+      "refrigerants": {
+        "title": "R290 and R32 — your choice",
+        "text": "R290 is a natural refrigerant: zero ozone depletion potential (ODP = 0) and a global warming potential of just 3. R32 has a GWP of 675, three times lower than R410A, and runs in cold down to −38 °C. Both meet EN378 and F-Gas requirements.",
+        "metric": "GWP 3 · −38 °C"
       },
       "inverter": {
         "title": "Full DC Inverter",
@@ -250,7 +251,7 @@
     "items": [
       {
         "question": "Will a heat pump work through an Uzbek winter?",
-        "answer": "Yes. R290 models run stably down to −25 °C and R32 models down to −35 °C. The coldest days in Tashkent and the regions stay within that range, so no backup heat source is needed."
+        "answer": "Yes. R290 models run stably down to −25 °C and R32 models down to −38 °C in the residential series and −35 °C in the commercial one. The coldest days in Tashkent and the regions stay within that range, so no backup heat source is needed."
       },
       {
         "question": "How much does it save compared with a gas boiler?",

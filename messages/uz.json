@@ -8,7 +8,8 @@
     "catalogIndex": {
       "title": "Mahsulotlar katalogi",
       "description": "YECO CLIMATE mahsulotlari: uy va sanoat issiqlik nasoslari, issiqlik nasosli suv isitkichlar, bufer sig'imlar va kosvenniy boylerlar — to'liq texnik xususiyatlari bilan."
-    }
+    },
+    "description": "Uy va biznes uchun energiya tejamkor issiqlik nasoslari: isitish, sovutish va issiq suv bitta tizimda. R290 va R32 xladagentli modellar, Full DC Inverter, 39 dB dan past shovqin. O'rnatish, servis va kafolat."
   },
   "nav": {
     "home": "Bosh sahifa",
@@ -28,12 +29,12 @@
   "hero": {
     "eyebrow": "Havo-suv issiqlik nasoslari",
     "title": "Uyingizga tabiatdan olingan <accent>issiqlik</accent>",
-    "subtitle": "Bitta qurilma bilan isitish, sovutish va issiq suv. R290 tabiiy xladagent, Full DC Inverter texnologiyasi va −25 °C gacha barqaror ishlash.",
+    "subtitle": "Bitta qurilma bilan isitish, sovutish va issiq suv. R290 va R32 xladagentli modellar, Full DC Inverter texnologiyasi va modelga qarab −38 °C gacha barqaror ishlash.",
     "primaryCta": "Katalogni ko'rish",
     "secondaryCta": "Bepul konsultatsiya",
     "scroll": "Pastga",
     "badges": {
-      "eco": "R290 · GWP = 3",
+      "eco": "R290 va R32 xladagent",
       "efficiency": "A+++ energiya klassi",
       "quiet": "39 dB dan past",
       "warranty": "Kafolat va servis"
@@ -111,7 +112,7 @@
         "tagline": "Xususiy uylar va kvartiralar uchun",
         "description": "R290 va R32 xladagentli havo-suv issiqlik nasoslari. Isitish, sovutish va issiq suv ta'minoti — 12 kVt dan 34 kVt gacha quvvat oralig'ida. Issiq pol, radiator va fankoyl tizimlariga mos.",
         "highlights": {
-          "ecoRefrigerant": "R290 tabiiy xladagent",
+          "ecoRefrigerant": "R290 va R32 xladagent",
           "inverterSaving": "Inverter — 30% tejamkorlik",
           "quiet": "39 dB dan boshlab",
           "lowTemp": "−25 °C da ishlaydi"
@@ -183,10 +184,10 @@
     "title": "Nima uchun aynan YECO CLIMATE",
     "lead": "Har bir qurilma ichida yillar davomida sinovdan o'tgan yechimlar turadi.",
     "items": {
-      "r290": {
-        "title": "R290 — tabiiy xladagent",
-        "text": "Ozon qatlamini buzish potensiali nolga teng (ODP = 0), global isitish potensiali atigi 3 — an'anaviy xladagentlarga qaraganda 99% past. EN378 xavfsizlik standartiga va F-Gas talablariga mos.",
-        "metric": "GWP = 3"
+      "refrigerants": {
+        "title": "R290 va R32 — tanlov sizda",
+        "text": "R290 — tabiiy xladagent: ozon qatlamiga ta'siri nol (ODP = 0), global isitish potensiali atigi 3. R32 — GWP 675, ya'ni R410A dan uch barobar past, va −38 °C gacha sovuqda ishlaydi. Ikkalasi ham EN378 va F-Gas talablariga mos.",
+        "metric": "GWP 3 · −38 °C"
       },
       "inverter": {
         "title": "Full DC Inverter",
@@ -250,7 +251,7 @@
     "items": [
       {
         "question": "Issiqlik nasosi qishda O'zbekiston sharoitida ishlaydimi?",
-        "answer": "Ha. R290 modellari −25 °C gacha, R32 modellari esa −35 °C gacha barqaror ishlaydi. Toshkent va viloyatlardagi eng sovuq kunlar ham bu diapazondan chiqmaydi, shuning uchun qo'shimcha isitish manbai talab qilinmaydi."
+        "answer": "Ha. R290 modellari −25 °C gacha, R32 modellari esa uy seriyasida −38 °C, sanoat seriyasida −35 °C gacha barqaror ishlaydi. Toshkent va viloyatlardagi eng sovuq kunlar ham bu diapazondan chiqmaydi, shuning uchun qo'shimcha isitish manbai talab qilinmaydi."
       },
       {
         "question": "Gaz qozoniga nisbatan qancha tejaydi?",

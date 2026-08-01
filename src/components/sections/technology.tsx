@@ -7,7 +7,7 @@ import { Section, SectionHeading } from "@/components/ui/section";
 import { useReveal } from "@/hooks/use-reveal";
 
 const ITEMS: { key: string; icon: IconName }[] = [
-  { key: "r290", icon: "leaf" },
+  { key: "refrigerants", icon: "leaf" },
   { key: "inverter", icon: "bolt" },
   { key: "quiet", icon: "sound" },
   { key: "protection", icon: "shield" },

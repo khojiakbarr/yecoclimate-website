@@ -33,7 +33,7 @@ function heatingRows(
 const residentialR290 = {
   id: "r290",
   nameKey: "residentialR290",
-  image: "/images/products/residential-r290.webp",
+  image: "/images/hero-unit.webp",
   columns: [
     { label: "12 kW", code: "GSHVTH-12AA1" },
     { label: "16 kW", code: "GSHVTH-16AA1" },
@@ -967,7 +967,9 @@ const boilerCombined = {
 export const CATALOG: CatalogCategory[] = [
   {
     slug: "residential-heat-pumps",
-    image: "/images/products/residential-r290.webp",
+    // The render lifted from the PDF has the left-hand unit sliced off at the
+    // canvas edge; the hero render shows the same pair whole.
+    image: "/images/hero-unit.webp",
     pdf: HEAT_PUMP_PDF,
     highlights: [
       { key: "ecoRefrigerant", icon: "leaf" },
