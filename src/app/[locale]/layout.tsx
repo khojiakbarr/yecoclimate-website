@@ -8,7 +8,7 @@ import "@/app/globals.css";
 
 import { Footer } from "@/components/layout/footer";
 import { Header } from "@/components/layout/header";
-import { Preloader } from "@/components/motion/preloader";
+import { INTRO_INIT_SCRIPT, Preloader } from "@/components/motion/preloader";
 import { SmoothAnchors } from "@/components/motion/smooth-anchors";
 import {
   THEME_INIT_SCRIPT,
@@ -78,8 +78,10 @@ export default async function LocaleLayout({
       suppressHydrationWarning
     >
       <head>
-        {/* Applies the stored theme before first paint to avoid a flash. */}
+        {/* Both run before first paint: one applies the stored theme, the other
+            decides whether the intro overlay is shown at all. */}
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
+        <script dangerouslySetInnerHTML={{ __html: INTRO_INIT_SCRIPT }} />
       </head>
       <body className="min-h-dvh">
         <NextIntlClientProvider>

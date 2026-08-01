@@ -193,6 +193,52 @@
   }
 
   /* Radial brand glow used behind the hero and section anchors. */
+  /*
+   * Intro overlay. Server-rendered so it covers the page from the first frame,
+   * and hidden by default: only the `<head>` script opts a visit in, so a
+   * returning visitor never sees it and a visitor without JS is never trapped
+   * behind an overlay that has nothing to lift it.
+   *
+   * The start states live here rather than in a GSAP `fromTo`, so the mark is
+   * already invisible on the first paint instead of appearing and then being
+   * reset on the first animation frame.
+   */
+  .intro-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: none;
+    place-items: center;
+    background-color: var(--surface-sunken);
+  }
+
+  :root[data-intro="playing"] .intro-overlay {
+    display: grid;
+  }
+
+  :root[data-intro="playing"] body {
+    overflow: hidden;
+  }
+
+  .intro-glow {
+    position: absolute;
+    width: 36rem;
+    max-width: 90vw;
+    aspect-ratio: 1;
+    border-radius: var(--radius-full);
+    opacity: 0;
+    transform: scale(0.4);
+    pointer-events: none;
+  }
+
+  .intro-mark {
+    position: relative;
+    color: var(--content);
+    opacity: 0;
+    transform: scale(0.86);
+    filter: blur(8px);
+  }
+
   .glow-brand {
     background-image: radial-gradient(
       closest-side,

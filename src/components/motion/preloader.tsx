@@ -1,40 +1,23 @@
 "use client";
 
-import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { useEffect, useRef } from "react";
 
 import { LogoMark } from "@/components/ui/logo-mark";
-import { DURATION, EASE, ensureGsap, prefersReducedMotion } from "@/lib/motion";
+import { DURATION, EASE, ensureGsap } from "@/lib/motion";
 
 const SESSION_KEY = "yeco-intro-played";
 
 /**
- * Whether the intro should play, decided once per page load.
+ * Decides whether the intro plays, before the first paint.
  *
- * `useSyncExternalStore` calls its snapshot during render and requires a stable
- * value, so the answer is cached on first call rather than re-read from storage.
+ * The overlay is server-rendered so it covers the page from the very first
+ * frame. This script runs in `<head>` and writes `data-intro` on `<html>`; CSS
+ * hides the overlay outright when the value is `done`, which is what keeps a
+ * returning visitor from seeing it flash. Deciding this in React instead would
+ * mean the server rendering nothing, the page painting, and the overlay only
+ * appearing after hydration — content, then intro, then content again.
  */
-let shouldPlay: boolean | null = null;
-
-function getShouldPlay(): boolean {
-  if (shouldPlay === null) {
-    if (prefersReducedMotion()) {
-      shouldPlay = false;
-    } else {
-      try {
-        shouldPlay = sessionStorage.getItem(SESSION_KEY) === null;
-      } catch {
-        // Storage blocked — play it rather than failing.
-        shouldPlay = true;
-      }
-    }
-  }
-  return shouldPlay;
-}
-
-/** The decision never changes within a page load, so there is nothing to observe. */
-function subscribe(): () => void {
-  return () => {};
-}
+export const INTRO_INIT_SCRIPT = `(function(){var d=document.documentElement;try{var s=sessionStorage.getItem("${SESSION_KEY}")!==null,m=window.matchMedia("(prefers-reduced-motion: reduce)").matches;if(s||m){d.dataset.intro="done";}else{d.dataset.intro="playing";sessionStorage.setItem("${SESSION_KEY}","1");}}catch(e){d.dataset.intro="playing";}})();`;
 
 /**
  * Brand intro shown on the first visit of a browsing session.
@@ -42,48 +25,41 @@ function subscribe(): () => void {
  * The mark scales up behind a sweeping brand glow, then the overlay lifts away.
  * It plays once per session and never with reduced motion, so returning to the
  * page mid-session is not slowed down by it.
+ *
+ * Whether it plays is settled by {@link INTRO_INIT_SCRIPT} before paint; this
+ * component only runs the animation and then removes itself.
  */
 export function Preloader() {
-  const play = useSyncExternalStore(subscribe, getShouldPlay, () => false);
-  const [finished, setFinished] = useState(false);
   const overlayRef = useRef<HTMLDivElement>(null);
   const markRef = useRef<HTMLDivElement>(null);
   const glowRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    if (!play || finished) return;
+    const root = document.documentElement;
 
-    try {
-      sessionStorage.setItem(SESSION_KEY, "1");
-    } catch {
-      // Nothing to persist to; the intro simply plays again next navigation.
-    }
+    // Already played this session, or reduced motion. `data-intro` drives the
+    // overlay's visibility in CSS, so there is nothing to unmount — it is
+    // already hidden, and leaving the markup avoids a second render.
+    if (root.dataset.intro !== "playing") return;
 
     const gsap = ensureGsap();
-    document.body.style.overflow = "hidden";
-
     const timeline = gsap.timeline({
+      // Flipping the attribute hides the overlay and restores body scrolling.
       onComplete: () => {
-        document.body.style.overflow = "";
-        setFinished(true);
+        root.dataset.intro = "done";
       },
     });
 
     timeline
-      .fromTo(
-        markRef.current,
-        { opacity: 0, scale: 0.86, filter: "blur(8px)" },
-        {
-          opacity: 1,
-          scale: 1,
-          filter: "blur(0px)",
-          duration: DURATION.long,
-          ease: EASE.expo,
-        },
-      )
-      .fromTo(
+      .to(markRef.current, {
+        opacity: 1,
+        scale: 1,
+        filter: "blur(0px)",
+        duration: DURATION.long,
+        ease: EASE.expo,
+      })
+      .to(
         glowRef.current,
-        { opacity: 0, scale: 0.4 },
         { opacity: 1, scale: 1.6, duration: DURATION.cinematic, ease: EASE.out },
         "<",
       )
@@ -101,23 +77,14 @@ export function Preloader() {
 
     return () => {
       timeline.kill();
-      document.body.style.overflow = "";
+      root.dataset.intro = "done";
     };
-  }, [play, finished]);
-
-  if (!play || finished) return null;
+  }, []);
 
   return (
-    <div
-      ref={overlayRef}
-      aria-hidden="true"
-      className="fixed inset-0 z-[100] grid place-items-center bg-surface-sunken"
-    >
-      <div
-        ref={glowRef}
-        className="glow-brand pointer-events-none absolute size-[36rem] max-w-[90vw] rounded-full"
-      />
-      <div ref={markRef} className="relative text-content">
+    <div ref={overlayRef} aria-hidden="true" className="intro-overlay">
+      <div ref={glowRef} className="intro-glow glow-brand" />
+      <div ref={markRef} className="intro-mark">
         <LogoMark width={220} />
       </div>
     </div>
