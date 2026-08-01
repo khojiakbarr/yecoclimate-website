@@ -1,96 +1,91 @@
 # Deploying yecoclimate.uz
 
-Current state, verified 2026-08-01:
+## Where things stand
+
+Verified 2026-08-01:
 
 | Thing | State |
 | --- | --- |
-| Domain `yecoclimate.uz` | Registered; whois still shows the registry nameservers (`NS1–NS8.UZ`) |
-| Cloudflare zone | Exists, status **pending** — waiting on the nameserver change |
-| Cloudflare nameservers assigned | `savanna.ns.cloudflare.com`, `yichun.ns.cloudflare.com` |
-| Vercel | Not connected yet |
+| Vercel project | `team-gobuy/yecoclimate-website`, live at `yecoclimate-website.vercel.app` |
+| GitHub integration | Connected — `main` deploys to production, `khojiakbar` to preview |
+| `NEXT_PUBLIC_SITE_URL` | Set to `https://yecoclimate.uz` for all three environments |
+| Domain in Vercel | `yecoclimate.uz` and `www.yecoclimate.uz` both added to the project |
+| Domain at the registrar | ahost.uz — **awaiting activation by the .UZ registry** (moderated Mon–Fri) |
+| Nameservers | Set to Cloudflare (`savanna` / `yichun`) at ahost; whois still shows `NS1–NS8.UZ` |
+| Cloudflare zone | Status **pending** until the registry activates and the change propagates |
+| DNS records | Not created yet |
+| Telegram | Not configured — the form returns a handled error |
 
-The three steps below have to happen in this order: Vercel hands you the DNS
-values, Cloudflare serves them, and Cloudflare only serves anything once the
-registrar points at it.
+## Deploying
 
-## 1. Create the Vercel project
+Pushing to `main` deploys to production; pushing any other branch produces a
+preview URL. Nothing else is needed.
 
-Import `khojiakbarr/yecoclimate-website` at
-[vercel.com/new](https://vercel.com/new). Vercel detects Next.js — no build
-configuration is needed.
-
-Set these environment variables (Settings → Environment Variables), for
-Production and Preview:
-
-| Variable | Value |
-| --- | --- |
-| `NEXT_PUBLIC_SITE_URL` | `https://yecoclimate.uz` |
-| `TELEGRAM_BOT_TOKEN` | from @BotFather — see README |
-| `TELEGRAM_CHAT_ID` | the chat that receives the leads |
-
-Redeploy after adding them: `NEXT_PUBLIC_SITE_URL` is inlined at build time, so
-a deploy made before it is set will carry the fallback origin.
-
-## 2. Add the domain in Vercel
-
-Settings → Domains → add `yecoclimate.uz`. Accept the prompt to add `www` as
-well, so both resolve and one redirects to the other.
-
-Vercel then shows the exact records to create. Copy them from that screen rather
-than from any guide — the CNAME target is **generated per project** (it looks
-like `d1d4fc829fe7bc7c.vercel-dns-017.com`), so a value copied from elsewhere
-will not verify.
-
-## 3. Point DNS at Vercel
-
-Two things happen here, and both are needed.
-
-### 3a. Nameservers at the .uz registrar
-
-The zone is `pending` because `yecoclimate.uz` still uses the registry's
-nameservers. In your registrar's control panel, replace them with:
-
-```
-savanna.ns.cloudflare.com
-yichun.ns.cloudflare.com
-```
-
-Propagation for `.uz` usually takes a few hours. The Cloudflare zone flips to
-`active` on its own once it sees the change.
-
-### 3b. Records in Cloudflare
-
-Add what Vercel gave you in step 2 — an `A` record on the apex and a `CNAME` on
-`www`.
-
-**Set both to "DNS only" (grey cloud), not proxied.** With the orange cloud on,
-Cloudflare terminates TLS itself and Vercel cannot issue or renew its
-certificate, which shows up as a redirect loop or a certificate error. If you
-later want Cloudflare's proxy in front, switch SSL/TLS to **Full (strict)**
-first and confirm Vercel's certificate has been issued.
-
-## Verifying
+To deploy by hand from a working copy:
 
 ```bash
-dig +short NS yecoclimate.uz
+npx vercel deploy --prod
+```
+
+## Remaining steps
+
+### 1. Wait for the .UZ registry
+
+ahost.uz shows "Доменное имя ожидает активацию". The registry moderates during
+business hours, Monday to Friday, so nothing below resolves until that clears.
+
+### 2. Create the DNS records in Cloudflare
+
+Vercel wants an `A` record on both names:
+
+| Type | Name | Content | Proxy |
+| --- | --- | --- | --- |
+| A | `yecoclimate.uz` | `76.76.21.21` | **DNS only** |
+| A | `www.yecoclimate.uz` | `76.76.21.21` | **DNS only** |
+
+Leave the proxy off (grey cloud). With it on, Cloudflare terminates TLS itself
+and Vercel cannot issue or renew its certificate — the symptom is a redirect
+loop or a certificate warning. Note that with the proxy off, Cloudflare is only
+acting as a DNS host here; Vercel's own edge network serves the site.
+
+The Workers OAuth token that `wrangler` stores cannot write DNS records — it is
+scoped to Workers and returns `Authentication error` on the DNS endpoints.
+Managing records needs the dashboard, or an API token created from the
+**Edit zone DNS** template scoped to this zone.
+
+Zone id: `11079ee487ecd548f9355c764ea32893`
+
+### 3. Verify
+
+```bash
+npx vercel domains inspect yecoclimate.uz
 ```
 
 ```bash
-dig +short yecoclimate.uz
+dig +short NS yecoclimate.uz && dig +short yecoclimate.uz
 ```
 
-The first should list the two Cloudflare nameservers; the second should return
-Vercel's A record. Vercel's Domains page shows a green "Valid Configuration"
-once it agrees.
+The first command should report a valid configuration; the second should list
+the two Cloudflare nameservers and then Vercel's A record.
 
-Then check the site itself: `/` in Uzbek, `/ru`, `/en`, a catalogue page, and
-submit the contact form once to confirm the lead reaches Telegram.
+### 4. Configure Telegram
 
-## Notes
+Create the bot and read the chat id (see README), then:
 
-- Everything except `POST /api/lead` is statically generated, so the Hobby plan
-  is sufficient; the form is the only function invocation.
-- `wrangler` on this machine is authenticated to the Cloudflare account
-  (chinozbekov09@gmail.com) but its token is Workers-scoped — it can read zones
-  and cannot write DNS records. Managing records needs the dashboard or an API
-  token with `Zone → DNS → Edit`.
+```bash
+npx vercel env add TELEGRAM_BOT_TOKEN production
+```
+
+```bash
+npx vercel env add TELEGRAM_CHAT_ID production
+```
+
+Redeploy afterwards, and submit the contact form once to confirm the lead
+arrives.
+
+### 5. Fill in the contact details
+
+Street address, e-mail and opening hours are still `null` in
+`src/config/contacts.ts`. The UI and the LocalBusiness structured data omit them
+until they are set, so nothing is broken — but the address block and the map link
+are thinner than they should be.
