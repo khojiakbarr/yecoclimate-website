@@ -76,22 +76,26 @@ export function Header() {
           ))}
         </nav>
 
-        <div className="hidden items-center gap-3 lg:flex">
+        {/* The language control sits in the bar itself at every breakpoint —
+            switching language is not something to go hunting for in a menu. */}
+        <div className="flex items-center gap-2 sm:gap-3">
           <LanguageSwitcher />
           <ThemeToggle />
-          <ButtonLink href={CONTACTS.phonePrimary.href} size="md">
-            {t("callUs")}
-          </ButtonLink>
-        </div>
-
-        <div className="flex items-center gap-2 lg:hidden">
-          <ThemeToggle />
+          {/* Wrapped rather than given `hidden` directly: the button's own
+              `inline-flex` is a display utility too, and which one wins depends
+              on Tailwind's output order, not the order written here. */}
+          <div className="hidden lg:block">
+            <ButtonLink href={CONTACTS.phonePrimary.href} size="md">
+              {t("callUs")}
+            </ButtonLink>
+          </div>
           <button
             type="button"
             onClick={() => setMenuOpen((open) => !open)}
             aria-expanded={menuOpen}
             aria-label={menuOpen ? t("closeMenu") : t("menu")}
-            className="grid size-11 place-items-center rounded-full border border-line text-content"
+            aria-controls="mobile-menu"
+            className="grid size-11 place-items-center rounded-full border border-line text-content lg:hidden"
           >
             <span className="relative block h-3.5 w-5">
               <span
@@ -134,16 +138,13 @@ export function Header() {
               {t(section)}
             </Link>
           ))}
-          <div className="mt-4 flex items-center justify-between gap-3">
-            <LanguageSwitcher />
-            <ButtonLink
-              href={CONTACTS.phonePrimary.href}
-              className="flex-1"
-              onClick={() => setMenuOpen(false)}
-            >
-              {t("callUs")}
-            </ButtonLink>
-          </div>
+          <ButtonLink
+            href={CONTACTS.phonePrimary.href}
+            className="mt-4"
+            onClick={() => setMenuOpen(false)}
+          >
+            {t("callUs")}
+          </ButtonLink>
         </nav>
       </div>
     </header>

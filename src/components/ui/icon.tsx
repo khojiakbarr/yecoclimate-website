@@ -9,6 +9,7 @@ export type IconName =
   | "sun"
   | "phone"
   | "chevron"
+  | "chevronDown"
   | "arrow"
   | "check"
   | "download";
@@ -27,6 +28,7 @@ const PATHS: Record<IconName, string> = {
   phone:
     "M7 3.5h3l1.5 4-2 1.4a12.5 12.5 0 0 0 5.6 5.6l1.4-2 4 1.5v3a2 2 0 0 1-2.2 2A17.5 17.5 0 0 1 3.5 5.7 2 2 0 0 1 5.5 3.5H7Z",
   chevron: "m8 5 7 7-7 7",
+  chevronDown: "m5 8.5 7 7 7-7",
   arrow: "M4.5 12h15m0 0-6-6m6 6-6 6",
   check: "m4.5 12.5 5 5 10-11",
   download: "M12 3.5v12m0 0 4.5-4.5M12 15.5 7.5 11M4.5 19.5h15",

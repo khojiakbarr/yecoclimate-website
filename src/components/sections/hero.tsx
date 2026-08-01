@@ -110,15 +110,17 @@ export function Hero() {
         className="glow-brand absolute -left-40 top-1/3 -z-10 size-[38rem] rounded-full"
       />
 
-      <div className="mx-auto grid w-full max-w-[90rem] items-center gap-10 px-5 py-20 sm:px-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:gap-6">
-        <div ref={copyRef} className="flex max-w-2xl flex-col gap-7">
+      {/* Tightened on phones so the headline and the product both land above the
+          fold; the desktop rhythm is restored from `lg` up. */}
+      <div className="mx-auto grid w-full max-w-[90rem] items-center gap-6 px-5 py-10 sm:px-8 sm:py-16 lg:gap-6 lg:py-20 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)]">
+        <div ref={copyRef} className="flex max-w-2xl flex-col gap-4 sm:gap-6 lg:gap-7">
           <span className="eyebrow" data-hero-item>
             <span aria-hidden="true" className="h-px w-8 bg-brand-400" />
             {t("eyebrow")}
           </span>
 
           <h1
-            className="text-[2.1rem] leading-[1.06] sm:text-[2.75rem] lg:text-5xl xl:text-[3.6rem]"
+            className="text-[1.75rem] leading-[1.08] sm:text-[2.5rem] lg:text-5xl xl:text-[3.6rem]"
             data-hero-item
           >
             {t.rich("title", {
@@ -129,13 +131,13 @@ export function Hero() {
           </h1>
 
           <p
-            className="max-w-xl text-base leading-relaxed text-content-muted sm:text-lg"
+            className="max-w-xl text-sm leading-relaxed text-content-muted sm:text-base lg:text-lg"
             data-hero-item
           >
             {t("subtitle")}
           </p>
 
-          <div className="flex flex-wrap gap-3" data-hero-item>
+          <div className="flex flex-wrap gap-2.5 sm:gap-3" data-hero-item>
             <ButtonLink href="/#catalog" size="lg">
               {t("primaryCta")}
             </ButtonLink>
@@ -145,7 +147,9 @@ export function Hero() {
           </div>
 
           <ul
-            className="flex flex-wrap gap-x-6 gap-y-3 pt-2 text-sm text-content-subtle"
+            // Dropped on short screens to keep the product in view; the same
+            // claims are repeated in the stats band immediately below.
+            className="flex flex-wrap gap-x-5 gap-y-2 text-xs text-content-subtle [@media(max-height:700px)]:hidden sm:gap-x-6 sm:gap-y-3 sm:pt-2 sm:text-sm lg:flex"
             data-hero-item
           >
             {BADGE_KEYS.map((key) => (
@@ -160,7 +164,12 @@ export function Hero() {
           </ul>
         </div>
 
-        <div ref={unitRef} className="relative mx-auto w-full max-w-2xl">
+        {/* Capped against the viewport height too, so the product still fits
+            beside the headline on short phones rather than running off. */}
+        <div
+          ref={unitRef}
+          className="relative mx-auto max-h-[30dvh] w-full max-w-[19rem] sm:max-h-[38dvh] sm:max-w-md lg:max-h-none lg:max-w-2xl"
+        >
           <div
             aria-hidden="true"
             className="glow-brand absolute inset-x-6 top-1/4 -z-10 aspect-square rounded-full"
@@ -172,7 +181,7 @@ export function Hero() {
             height={765}
             priority
             sizes="(max-width: 1024px) 90vw, 45vw"
-            className="h-auto w-full drop-shadow-[0_32px_64px_rgb(0_0_0/0.45)]"
+            className="mx-auto max-h-[30dvh] w-full object-contain drop-shadow-[0_32px_64px_rgb(0_0_0/0.45)] sm:max-h-[38dvh] lg:max-h-none lg:h-auto"
           />
         </div>
       </div>
