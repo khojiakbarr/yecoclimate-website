@@ -13,8 +13,18 @@ Verified 2026-08-01:
 | Domain at the registrar | ahost.uz — **awaiting activation by the .UZ registry** (moderated Mon–Fri) |
 | Nameservers | Set to Cloudflare (`savanna` / `yichun`) at ahost; whois still shows `NS1–NS8.UZ` |
 | Cloudflare zone | Status **pending** until the registry activates and the change propagates |
-| DNS records | Not created yet |
+| DNS records | Created — `A` on the apex and `www`, both `76.76.21.21`, proxy off |
 | Telegram | Not configured — the form returns a handled error |
+
+Cloudflare already answers correctly for the zone:
+
+```bash
+dig +short A yecoclimate.uz @savanna.ns.cloudflare.com
+```
+
+returns `76.76.21.21`, while the same query against a public resolver returns
+nothing — the registry has not delegated the domain yet. Nothing else needs
+doing on the DNS side; it starts resolving on its own once that clears.
 
 ## Deploying
 
@@ -34,26 +44,24 @@ npx vercel deploy --prod
 ahost.uz shows "Доменное имя ожидает активацию". The registry moderates during
 business hours, Monday to Friday, so nothing below resolves until that clears.
 
-### 2. Create the DNS records in Cloudflare
-
-Vercel wants an `A` record on both names:
+### 2. DNS records — done
 
 | Type | Name | Content | Proxy |
 | --- | --- | --- | --- |
-| A | `yecoclimate.uz` | `76.76.21.21` | **DNS only** |
-| A | `www.yecoclimate.uz` | `76.76.21.21` | **DNS only** |
+| A | `yecoclimate.uz` | `76.76.21.21` | DNS only |
+| A | `www.yecoclimate.uz` | `76.76.21.21` | DNS only |
 
-Leave the proxy off (grey cloud). With it on, Cloudflare terminates TLS itself
+The proxy stays off (grey cloud). With it on, Cloudflare terminates TLS itself
 and Vercel cannot issue or renew its certificate — the symptom is a redirect
-loop or a certificate warning. Note that with the proxy off, Cloudflare is only
-acting as a DNS host here; Vercel's own edge network serves the site.
-
-The Workers OAuth token that `wrangler` stores cannot write DNS records — it is
-scoped to Workers and returns `Authentication error` on the DNS endpoints.
-Managing records needs the dashboard, or an API token created from the
-**Edit zone DNS** template scoped to this zone.
+loop or a certificate warning. With it off, Cloudflare is only a DNS host here;
+Vercel's own edge network serves the site.
 
 Zone id: `11079ee487ecd548f9355c764ea32893`
+
+Note for later: the Workers OAuth token that `wrangler` stores **cannot** write
+DNS records — it is scoped to Workers and returns `Authentication error` on the
+DNS endpoints. Record changes need the dashboard or an API token with
+`Zone → DNS → Edit` plus `Zone → Zone → Read`.
 
 ### 3. Verify
 
