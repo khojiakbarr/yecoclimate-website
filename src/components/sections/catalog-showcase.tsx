@@ -130,18 +130,28 @@ export function CatalogShowcase() {
         className="glow-brand pointer-events-none absolute -right-32 top-0 size-[36rem] rounded-full"
       />
 
-      <div className="mx-auto flex w-full max-w-[90rem] flex-col justify-center px-5 py-20 sm:px-8 lg:min-h-dvh lg:py-24">
+      {/*
+       * The pinned layout is height-bound: `h-dvh` rather than `min-h-dvh`, with
+       * the grid taking the leftover space. With a minimum height the content
+       * could grow past the viewport, and since the section is pinned the
+       * overflow was simply cut off — clipping the product render.
+       */}
+      {/*
+       * The extra top padding clears the fixed header: once pinned, the section
+       * sits at the viewport top and `main`'s offset no longer protects it.
+       */}
+      <div className="mx-auto flex w-full max-w-[90rem] flex-col px-5 py-20 sm:px-8 lg:h-dvh lg:justify-center lg:pt-28 lg:pb-12">
         <SectionHeading
           eyebrow={t("eyebrow")}
           title={t("title")}
           lead={t("lead")}
           align="left"
-          className="max-w-3xl"
+          className="max-w-3xl lg:shrink-0"
         />
 
         {/* Pinned presentation: one category at a time, driven by scroll. */}
-        <div className="showcase-pinned mt-12 grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] items-center gap-16">
-          <div className="relative min-h-[22rem]">
+        <div className="showcase-pinned mt-8 min-h-0 flex-1 grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] items-center gap-12 xl:gap-16">
+          <div className="relative h-full min-h-[20rem]">
             {CATALOG.map((category, index) => (
               <div
                 key={category.slug}
@@ -185,15 +195,15 @@ export function CatalogShowcase() {
             ))}
           </div>
 
-          <div className="relative aspect-4/3">
+          <div className="relative h-full min-h-0">
             {CATALOG.map((category) => (
               <div key={category.slug} data-visual className="absolute inset-0">
                 <ProductImage
                   src={category.image}
                   alt={t(`categories.${category.slug}.name`)}
+                  ratio="fill"
                   sizes="50vw"
                   glow
-                  className="size-full"
                   imageClassName="drop-shadow-[0_28px_56px_rgb(0_0_0/0.4)]"
                 />
               </div>

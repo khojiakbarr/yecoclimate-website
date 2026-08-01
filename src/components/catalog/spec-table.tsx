@@ -66,38 +66,55 @@ export function SpecTable({ series }: { series: ProductSeries }) {
           <tbody>
             {series.specGroups.map((group) => (
               <Fragment key={group.key}>
-                <tr>
+                <tr className="bg-surface-sunken">
                   <th
                     scope="colgroup"
                     colSpan={columnCount + 2}
-                    className="sticky left-0 border-y border-line bg-surface-sunken px-4 py-2.5 text-left font-display text-xs font-semibold uppercase tracking-wider text-brand-400"
+                    className="border-y border-line px-4 py-2.5 text-left font-display text-xs font-semibold uppercase tracking-wider text-brand-400"
                   >
-                    {specs(`groups.${group.key}`)}
+                    {/* Pinned inside the cell so the group label survives a
+                        horizontal scroll while its row still spans the table. */}
+                    <span className="sticky left-4 inline-block">
+                      {specs(`groups.${group.key}`)}
+                    </span>
                   </th>
                 </tr>
                 {group.rows.map((row) => (
                   <tr
                     key={`${group.key}-${row.key}`}
-                    className="border-b border-line/60 bg-surface odd:bg-surface-elevated/40"
+                    className="border-b border-line/60 bg-surface odd:bg-surface-elevated"
                   >
                     <th
                       scope="row"
-                      className="sticky left-0 z-10 bg-inherit px-4 py-3 text-left align-middle font-normal text-content-muted"
+                      className="sticky left-0 z-10 bg-inherit px-4 py-3 text-left align-middle font-normal text-content-muted after:absolute after:inset-y-0 after:right-0 after:w-px after:bg-line after:content-['']"
                     >
                       {specs(`rows.${row.key}`)}
                     </th>
                     <td className="px-3 py-3 text-xs text-content-subtle">
                       {row.unit ?? "—"}
                     </td>
-                    {row.cells.map((cell, index) => (
-                      <td
-                        key={`${row.key}-${index}`}
-                        colSpan={Math.min(cell.span ?? 1, columnCount)}
-                        className="px-4 py-3 text-content"
-                      >
-                        {renderValue(cell.value)}
-                      </td>
-                    ))}
+                    {row.cells.map((cell, index) => {
+                      const span = Math.min(cell.span ?? 1, columnCount);
+                      return (
+                        <td
+                          key={`${row.key}-${index}`}
+                          colSpan={span}
+                          className="px-4 py-3 text-content"
+                        >
+                          {/* A value merged across columns sits at the start of
+                              its cell, so it scrolls out of sight and leaves the
+                              label looking empty. Pin it clear of the sticky
+                              parameter and unit columns instead. */}
+                          {span > 1 ? (
+                            <span className="sticky left-[13rem] inline-block sm:left-[18rem]">
+                              {renderValue(cell.value)}
+                            </span>
+                          ) : (
+                            renderValue(cell.value)
+                          )}
+                        </td>
+                      );
+                    })}
                   </tr>
                 ))}
               </Fragment>

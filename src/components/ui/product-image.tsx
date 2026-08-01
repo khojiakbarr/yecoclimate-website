@@ -24,8 +24,12 @@ export function ProductImage({
 }: {
   src: string;
   alt?: string;
-  /** Aspect ratio of the frame, as a Tailwind `aspect-*` value. */
-  ratio?: "4/3" | "square";
+  /**
+   * Shape of the frame. `fill` takes its height from the parent instead of an
+   * aspect ratio — needed inside height-constrained layouts, where a ratio would
+   * make the frame taller than the space available and clip the product.
+   */
+  ratio?: "4/3" | "square" | "fill";
   sizes?: string;
   priority?: boolean;
   /** Draws the brand glow behind the product. */
@@ -33,10 +37,15 @@ export function ProductImage({
   className?: string;
   imageClassName?: string;
 }) {
-  const aspect = ratio === "square" ? "aspect-square" : "aspect-4/3";
+  const shape =
+    ratio === "square"
+      ? "aspect-square"
+      : ratio === "fill"
+        ? "size-full"
+        : "aspect-4/3";
 
   return (
-    <div className={`relative ${aspect} ${className}`}>
+    <div className={`relative ${shape} ${className}`}>
       {glow ? (
         <div
           aria-hidden="true"
