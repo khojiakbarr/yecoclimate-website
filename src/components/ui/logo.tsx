@@ -4,13 +4,16 @@ import { Link } from "@/i18n/routing";
 /**
  * The YECO CLIMATE wordmark, linking to the home page.
  *
- * @param width - Rendered width in pixels; height follows the mark's aspect ratio.
+ * @param width - Intrinsic width in pixels, used until CSS applies.
+ * @param markClassName - Width classes for responsive sizing, e.g. `w-18 sm:w-21`.
  */
 export function Logo({
   className = "",
+  markClassName = "",
   width = 132,
 }: {
   className?: string;
+  markClassName?: string;
   width?: number;
 }) {
   return (
@@ -19,7 +22,7 @@ export function Logo({
       aria-label="YECO CLIMATE"
       className={`inline-flex text-content transition-opacity duration-200 hover:opacity-80 ${className}`}
     >
-      <LogoMark width={width} />
+      <LogoMark width={width} className={markClassName} />
     </Link>
   );
 }

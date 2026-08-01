@@ -211,7 +211,16 @@ export function LogoSprite() {
   );
 }
 
-/** Draws the logo at the requested width. Requires {@link LogoSprite} on the page. */
+/**
+ * Draws the logo. Requires {@link LogoSprite} to be mounted on the page.
+ *
+ * `width` sets the intrinsic size so the layout is stable before CSS applies; a
+ * responsive width class in `className` overrides it, and the height follows the
+ * mark's aspect ratio.
+ *
+ * @example
+ * <LogoMark width={84} className="w-[72px] sm:w-[84px]" />
+ */
 export function LogoMark({
   width = 132,
   className = "",
@@ -226,7 +235,7 @@ export function LogoMark({
       viewBox="0 0 1091 690"
       role="img"
       aria-label="YECO CLIMATE"
-      className={className}
+      className={`h-auto ${className}`}
     >
       <use href={`#${LOGO_SYMBOL_ID}`} />
     </svg>

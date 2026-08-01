@@ -1,9 +1,10 @@
 "use client";
 
+import { useGSAP } from "@gsap/react";
 import { useLocale, useTranslations } from "next-intl";
-import { useEffect, useRef } from "react";
+import { useRef } from "react";
 
-import { countUp, ensureGsap } from "@/lib/motion";
+import { countUp } from "@/lib/motion";
 import { useReveal } from "@/hooks/use-reveal";
 
 const STAT_KEYS = ["followers", "saving", "noise", "temperature"] as const;
@@ -20,16 +21,15 @@ export function Stats() {
   const sectionRef = useReveal<HTMLElement>({ stagger: 0.1, y: 24 });
   const countersRef = useRef<HTMLDivElement>(null);
 
-  useEffect(() => {
-    const container = countersRef.current;
-    if (!container) return;
+  useGSAP(
+    () => {
+      const container = countersRef.current;
+      if (!container) return;
 
-    const gsap = ensureGsap();
-    const formatter = new Intl.NumberFormat(locale, {
-      maximumFractionDigits: 0,
-    });
+      const formatter = new Intl.NumberFormat(locale, {
+        maximumFractionDigits: 0,
+      });
 
-    const context = gsap.context(() => {
       container
         .querySelectorAll<HTMLElement>("[data-count-value]")
         .forEach((counter) => {
@@ -38,10 +38,9 @@ export function Stats() {
             formatter.format(Math.round(value)),
           );
         });
-    }, container);
-
-    return () => context.revert();
-  }, [locale]);
+    },
+    { scope: countersRef, dependencies: [locale] },
+  );
 
   return (
     <section

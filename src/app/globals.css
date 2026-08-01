@@ -132,6 +132,29 @@
     border-radius: var(--radius-xl);
   }
 
+  /*
+   * The catalogue showcase has two layouts: a scroll-pinned one and a static
+   * grid. Which applies is decided in CSS — matching the media query GSAP uses
+   * — so the two never both appear before JS runs, and no React state is needed.
+   */
+  .showcase-pinned {
+    display: none;
+  }
+
+  .showcase-static {
+    display: grid;
+  }
+
+  @media (min-width: 1024px) and (min-height: 640px) and (prefers-reduced-motion: no-preference) {
+    .showcase-pinned {
+      display: grid;
+    }
+
+    .showcase-static {
+      display: none;
+    }
+  }
+
   /* Section eyebrow label used above most headings. */
   .eyebrow {
     display: inline-flex;

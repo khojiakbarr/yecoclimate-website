@@ -1,8 +1,9 @@
 "use client";
 
+import { useGSAP } from "@gsap/react";
 import { useTranslations } from "next-intl";
 import Image from "next/image";
-import { useEffect, useRef } from "react";
+import { useRef } from "react";
 
 import { ButtonLink } from "@/components/ui/button";
 import {
@@ -28,16 +29,15 @@ export function Hero() {
   const unitRef = useRef<HTMLDivElement>(null);
   const copyRef = useRef<HTMLDivElement>(null);
 
-  useEffect(() => {
-    const section = sectionRef.current;
-    if (!section) return;
+  useGSAP(
+    () => {
+      const section = sectionRef.current;
+      if (!section) return;
 
-    const gsap = ensureGsap();
-    const reduced = prefersReducedMotion();
-    const copyItems = copyRef.current?.querySelectorAll("[data-hero-item]");
+      const gsap = ensureGsap();
+      const copyItems = copyRef.current?.querySelectorAll("[data-hero-item]");
 
-    const context = gsap.context(() => {
-      if (reduced) {
+      if (prefersReducedMotion()) {
         gsap.set([copyItems ?? [], unitRef.current], { opacity: 1, y: 0, x: 0 });
         return;
       }
@@ -82,10 +82,9 @@ export function Hero() {
         .to(backdropRef.current, { yPercent: 16, scale: 1.08, ease: "none" }, 0)
         .to(unitRef.current, { yPercent: -12, ease: "none" }, 0)
         .to(copyRef.current, { yPercent: -28, opacity: 0.25, ease: "none" }, 0);
-    }, section);
-
-    return () => context.revert();
-  }, []);
+    },
+    { scope: sectionRef },
+  );
 
   return (
     <section

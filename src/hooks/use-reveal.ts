@@ -1,8 +1,9 @@
 "use client";
 
-import { useEffect, useRef, type RefObject } from "react";
+import { useGSAP } from "@gsap/react";
+import { useRef, type RefObject } from "react";
 
-import { ensureGsap, revealOnScroll } from "@/lib/motion";
+import { revealOnScroll } from "@/lib/motion";
 
 type UseRevealOptions = {
   stagger?: number;
@@ -14,8 +15,9 @@ type UseRevealOptions = {
 /**
  * Reveals a section's children as it scrolls into view.
  *
- * Wraps the GSAP context lifecycle so each section only has to attach the
- * returned ref and mark its children with `data-reveal`.
+ * Built on `useGSAP`, which runs in a layout effect — its cleanup reverts the
+ * ScrollTriggers before React detaches the DOM, which a plain `useEffect` cannot
+ * guarantee.
  *
  * @returns A ref to attach to the section element.
  *
@@ -30,20 +32,18 @@ export function useReveal<T extends HTMLElement>({
 }: UseRevealOptions = {}): RefObject<T | null> {
   const ref = useRef<T>(null);
 
-  useEffect(() => {
-    const element = ref.current;
-    if (!element) return;
+  useGSAP(
+    () => {
+      const element = ref.current;
+      if (!element) return;
 
-    const gsap = ensureGsap();
-    const context = gsap.context(() => {
       const targets = element.querySelectorAll(selector);
       if (targets.length) {
         revealOnScroll(targets, element, { stagger, y });
       }
-    }, element);
-
-    return () => context.revert();
-  }, [stagger, y, selector]);
+    },
+    { scope: ref, dependencies: [stagger, y, selector] },
+  );
 
   return ref;
 }

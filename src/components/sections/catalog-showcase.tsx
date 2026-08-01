@@ -1,7 +1,8 @@
 "use client";
 
+import { useGSAP } from "@gsap/react";
 import { useTranslations } from "next-intl";
-import { useEffect, useRef, useState } from "react";
+import { useRef } from "react";
 
 import { ButtonLink } from "@/components/ui/button";
 import { Icon } from "@/components/ui/icon";
@@ -9,96 +10,114 @@ import { ProductImage } from "@/components/ui/product-image";
 import { SectionHeading } from "@/components/ui/section";
 import { CATALOG } from "@/data/catalog";
 import { Link } from "@/i18n/routing";
-import { DURATION, EASE, ensureGsap, prefersReducedMotion } from "@/lib/motion";
+import { DURATION, EASE, ensureGsap } from "@/lib/motion";
+
+/**
+ * Media query for the pinned presentation.
+ *
+ * Kept in sync with the `.showcase-pinned` / `.showcase-static` rules in
+ * globals.css — CSS decides which layout is visible, this decides whether the
+ * scroll animation is built, and the two must agree.
+ */
+const PINNED_QUERY =
+  "(min-width: 1024px) and (min-height: 640px) and (prefers-reduced-motion: no-preference)";
 
 /**
  * Pinned catalogue showcase — the centrepiece of the landing page.
  *
  * The section pins to the viewport and each scroll step swaps in the next
- * category: its render cross-fades, the copy slides, and a progress rail tracks
- * position. With reduced motion the pin is skipped entirely and the categories
- * render as a plain responsive grid, which is also what narrow screens get.
+ * category: its render cross-fades, the copy slides and a progress rail tracks
+ * position. Narrow, short or reduced-motion viewports get a plain grid instead,
+ * chosen purely in CSS so nothing flashes before hydration.
  */
 export function CatalogShowcase() {
   const t = useTranslations("catalog");
   const sectionRef = useRef<HTMLElement>(null);
-  const trackRef = useRef<HTMLDivElement>(null);
-  const [activeIndex, setActiveIndex] = useState(0);
-  const [pinned, setPinned] = useState(false);
 
-  useEffect(() => {
-    const section = sectionRef.current;
-    if (!section) return;
-    if (prefersReducedMotion()) return;
+  // useGSAP runs in a layout effect, so its cleanup reverts the pin *before*
+  // React detaches the DOM. With a plain useEffect the cleanup is deferred and
+  // React tries to remove a section that ScrollTrigger has re-parented into its
+  // pin spacer, throwing "removeChild: node is not a child of this node".
+  useGSAP(
+    () => {
+      const gsap = ensureGsap();
+      const section = sectionRef.current;
+      if (!section) return;
 
-    const gsap = ensureGsap();
-    // Pinning only makes sense where there is vertical room to spare.
-    const media = gsap.matchMedia();
+      const media = gsap.matchMedia();
 
-    media.add("(min-width: 1024px) and (min-height: 640px)", () => {
-      setPinned(true);
+      media.add(PINNED_QUERY, () => {
+        const panels = gsap.utils.toArray<HTMLElement>("[data-panel]", section);
+        const visuals = gsap.utils.toArray<HTMLElement>("[data-visual]", section);
+        const ticks = gsap.utils.toArray<HTMLElement>("[data-tick]", section);
 
-      const panels = gsap.utils.toArray<HTMLElement>("[data-panel]", section);
-      const visuals = gsap.utils.toArray<HTMLElement>("[data-visual]", section);
+        gsap.set(panels.slice(1), { autoAlpha: 0, y: 40 });
+        gsap.set(visuals.slice(1), { autoAlpha: 0, scale: 0.92 });
 
-      gsap.set(panels.slice(1), { autoAlpha: 0, y: 40 });
-      gsap.set(visuals.slice(1), { autoAlpha: 0, scale: 0.92 });
+        /** Highlights the rail tick for the category currently on screen. */
+        function markActive(index: number) {
+          ticks.forEach((tick, i) => {
+            tick.dataset.active = i === index ? "true" : "false";
+          });
+        }
 
-      const timeline = gsap.timeline({
-        scrollTrigger: {
-          trigger: section,
-          start: "top top",
-          // Roughly one viewport of scroll per additional category. This must be
-          // an absolute distance: a percentage would be measured against the
-          // trigger, whose height grows with the pin spacer on every refresh,
-          // compounding the scroll range each time.
-          end: () =>
-            `+=${Math.round((CATALOG.length - 1) * window.innerHeight * 0.9)}`,
-          pin: true,
-          scrub: 0.5,
-          snap: {
-            snapTo: 1 / (CATALOG.length - 1),
-            duration: 0.25,
-            ease: EASE.inOut,
+        markActive(0);
+
+        const timeline = gsap.timeline({
+          scrollTrigger: {
+            trigger: section,
+            start: "top top",
+            // Roughly one viewport of scroll per additional category. This must
+            // be an absolute distance: a percentage is measured against the
+            // trigger, whose height grows with the pin spacer on every refresh,
+            // compounding the scroll range each time.
+            end: () =>
+              `+=${Math.round((CATALOG.length - 1) * window.innerHeight * 0.9)}`,
+            pin: true,
+            scrub: 0.5,
+            snap: {
+              snapTo: 1 / (CATALOG.length - 1),
+              duration: 0.25,
+              ease: EASE.inOut,
+            },
+            // Updated straight on the DOM rather than through React state, which
+            // would re-render the whole section on every scroll frame.
+            onUpdate: (self) =>
+              markActive(Math.round(self.progress * (CATALOG.length - 1))),
           },
-          onUpdate: (self) => {
-            const index = Math.round(self.progress * (CATALOG.length - 1));
-            setActiveIndex(index);
-          },
-        },
+        });
+
+        CATALOG.forEach((_, index) => {
+          if (index === 0) return;
+          const position = index - 1;
+          timeline
+            .to(
+              panels[index - 1],
+              { autoAlpha: 0, y: -40, duration: DURATION.medium },
+              position,
+            )
+            .to(
+              visuals[index - 1],
+              { autoAlpha: 0, scale: 1.06, duration: DURATION.medium },
+              position,
+            )
+            .to(
+              panels[index],
+              { autoAlpha: 1, y: 0, duration: DURATION.medium },
+              position + 0.25,
+            )
+            .to(
+              visuals[index],
+              { autoAlpha: 1, scale: 1, duration: DURATION.medium },
+              position + 0.25,
+            );
+        });
       });
 
-      CATALOG.forEach((_, index) => {
-        if (index === 0) return;
-        const position = index - 1;
-        timeline
-          .to(
-            panels[index - 1],
-            { autoAlpha: 0, y: -40, duration: DURATION.medium },
-            position,
-          )
-          .to(
-            visuals[index - 1],
-            { autoAlpha: 0, scale: 1.06, duration: DURATION.medium },
-            position,
-          )
-          .to(
-            panels[index],
-            { autoAlpha: 1, y: 0, duration: DURATION.medium },
-            position + 0.25,
-          )
-          .to(
-            visuals[index],
-            { autoAlpha: 1, scale: 1, duration: DURATION.medium },
-            position + 0.25,
-          );
-      });
-
-      return () => setPinned(false);
-    });
-
-    return () => media.revert();
-  }, []);
+      return () => media.revert();
+    },
+    { scope: sectionRef },
+  );
 
   return (
     <section
@@ -121,12 +140,7 @@ export function CatalogShowcase() {
         />
 
         {/* Pinned presentation: one category at a time, driven by scroll. */}
-        <div
-          ref={trackRef}
-          className={`mt-12 hidden lg:grid lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:items-center lg:gap-16 ${
-            pinned ? "" : "lg:hidden"
-          }`}
-        >
+        <div className="showcase-pinned mt-12 grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] items-center gap-16">
           <div className="relative min-h-[22rem]">
             {CATALOG.map((category, index) => (
               <div
@@ -186,26 +200,20 @@ export function CatalogShowcase() {
             ))}
 
             <div className="absolute -right-2 top-1/2 hidden -translate-y-1/2 flex-col gap-2 xl:flex">
-              {CATALOG.map((category, index) => (
+              {CATALOG.map((category) => (
                 <span
                   key={category.slug}
-                  className={`block w-0.5 rounded-full transition-all duration-300 ${
-                    index === activeIndex
-                      ? "h-10 bg-brand-400"
-                      : "h-4 bg-line-strong"
-                  }`}
+                  data-tick
+                  data-active="false"
+                  className="block h-4 w-0.5 rounded-full bg-line-strong transition-all duration-300 data-[active=true]:h-10 data-[active=true]:bg-brand-400"
                 />
               ))}
             </div>
           </div>
         </div>
 
-        {/* Static grid: mobile, tablet and reduced-motion visitors. */}
-        <div
-          className={`mt-12 grid gap-5 sm:grid-cols-2 ${
-            pinned ? "lg:hidden" : "lg:grid-cols-3"
-          }`}
-        >
+        {/* Static grid: mobile, tablet, short and reduced-motion viewports. */}
+        <div className="showcase-static mt-12 gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {CATALOG.map((category) => (
             <Link
               key={category.slug}
