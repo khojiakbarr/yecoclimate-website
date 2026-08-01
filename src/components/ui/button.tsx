@@ -14,9 +14,12 @@ const VARIANTS: Record<Variant, string> = {
 };
 
 const SIZES: Record<Size, string> = {
-  // Minimum 44px tall to satisfy the touch-target guideline.
+  // Minimum 44px tall to satisfy the touch-target guideline. The large size
+  // steps down on phones so a pair of buttons still fits on one row; sizing it
+  // here rather than per-usage avoids the class conflicts that overriding
+  // padding or text size from the outside would run into.
   md: "h-11 px-5 text-sm",
-  lg: "h-13 px-7 text-base",
+  lg: "h-12 px-5 text-sm sm:h-13 sm:px-7 sm:text-base",
 };
 
 const BASE =

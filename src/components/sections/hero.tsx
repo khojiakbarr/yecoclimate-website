@@ -137,7 +137,11 @@ export function Hero() {
             {t("subtitle")}
           </p>
 
-          <div className="flex flex-wrap gap-2.5 sm:gap-3" data-hero-item>
+          {/* Two equal columns on phones so both calls to action share one row. */}
+          <div
+            className="grid grid-cols-2 gap-2.5 sm:flex sm:flex-wrap sm:gap-3"
+            data-hero-item
+          >
             <ButtonLink href="/#catalog" size="lg">
               {t("primaryCta")}
             </ButtonLink>
