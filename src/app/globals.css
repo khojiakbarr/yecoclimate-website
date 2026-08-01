@@ -1,26 +1,203 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/*
+ * Design tokens. Colours are derived from the YECO CLIMATE brand assets:
+ * graphite housings, brushed-silver wordmark and the green leaf gradient.
+ * Every surface/text token has a dark and a light value; `data-theme` on <html>
+ * selects between them, so components only ever reference the semantic token.
+ */
+@theme {
+  --color-brand-50: #ecfdf1;
+  --color-brand-100: #d1fadf;
+  --color-brand-200: #a7f3c4;
+  --color-brand-300: #6ee7a3;
+  --color-brand-400: #35d17a;
+  --color-brand-500: #16a34a;
+  --color-brand-600: #12833d;
+  --color-brand-700: #106833;
+  --color-brand-800: #11522b;
+  --color-brand-900: #0d3a20;
+
+  --color-graphite-50: #f5f7f9;
+  --color-graphite-100: #e7ecf1;
+  --color-graphite-200: #cbd5df;
+  --color-graphite-300: #a3b2c2;
+  --color-graphite-400: #6f8299;
+  --color-graphite-500: #4d5f76;
+  --color-graphite-600: #384759;
+  --color-graphite-700: #283443;
+  --color-graphite-800: #1a2430;
+  --color-graphite-900: #12181f;
+  --color-graphite-950: #0b1016;
+
+  /* Semantic tokens — resolved per theme below. */
+  --color-surface: var(--surface);
+  --color-surface-elevated: var(--surface-elevated);
+  --color-surface-sunken: var(--surface-sunken);
+  --color-content: var(--content);
+  --color-content-muted: var(--content-muted);
+  --color-content-subtle: var(--content-subtle);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+
+  --font-display: var(--font-unbounded), "Trebuchet MS", sans-serif;
+  --font-sans: var(--font-muller), ui-sans-serif, system-ui, sans-serif;
+
+  --radius-sm: 0.375rem;
+  --radius-md: 0.625rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.5rem;
+  --radius-2xl: 2rem;
+
+  --ease-out-brand: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --shadow-elevation-1: 0 1px 2px rgb(0 0 0 / 0.16);
+  --shadow-elevation-2: 0 4px 16px rgb(0 0 0 / 0.2);
+  --shadow-elevation-3: 0 12px 32px rgb(0 0 0 / 0.26);
+  --shadow-elevation-4: 0 24px 64px rgb(0 0 0 / 0.34);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+:root,
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --surface: #0b1016;
+  --surface-elevated: #141c25;
+  --surface-sunken: #070b0f;
+  --content: #eef2f6;
+  --content-muted: #a3b2c2;
+  --content-subtle: #6f8299;
+  --line: #22303e;
+  --line-strong: #33455a;
+  --logo-leaf: #35d17a;
+  --glow: 22 163 74;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+:root[data-theme="light"] {
+  color-scheme: light;
+  --surface: #ffffff;
+  --surface-elevated: #f5f7f9;
+  --surface-sunken: #e7ecf1;
+  --content: #12181f;
+  --content-muted: #45566b;
+  --content-subtle: #64758c;
+  --line: #dde5ed;
+  --line-strong: #c2cfdc;
+  --logo-leaf: #12833d;
+  --glow: 18 131 61;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    /* The header is fixed; keep anchor targets clear of it. */
+    scroll-padding-top: 6rem;
+  }
+
+  body {
+    background-color: var(--surface);
+    color: var(--content);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.08;
+    text-wrap: balance;
+  }
+
+  ::selection {
+    background-color: var(--color-brand-500);
+    color: #ffffff;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-brand-400);
+    outline-offset: 3px;
+    border-radius: var(--radius-sm);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer components {
+  /* Shared surface treatment for cards across landing and catalogue pages. */
+  .surface-card {
+    background-color: var(--surface-elevated);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-xl);
+  }
+
+  /* Section eyebrow label used above most headings. */
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: var(--font-display);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--color-brand-400);
+  }
+}
+
+@layer utilities {
+  .text-gradient-brand {
+    background-image: linear-gradient(
+      100deg,
+      var(--color-brand-200),
+      var(--color-brand-400) 65%
+    );
+    background-clip: text;
+    color: transparent;
+  }
+
+  /* On light surfaces the same gradient needs darker stops to stay legible. */
+  :root[data-theme="light"] .text-gradient-brand {
+    background-image: linear-gradient(
+      100deg,
+      var(--color-brand-500),
+      var(--color-brand-700) 65%
+    );
+  }
+
+  /* Radial brand glow used behind the hero and section anchors. */
+  .glow-brand {
+    background-image: radial-gradient(
+      closest-side,
+      rgb(var(--glow) / 0.28),
+      rgb(var(--glow) / 0)
+    );
+  }
+
+  /* Horizontal scroll container for wide spec tables. */
+  .table-scroll {
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: thin;
+    scrollbar-color: var(--line-strong) transparent;
+  }
+}
+
+/*
+ * Motion is core to this design, so rather than deleting it we collapse it:
+ * GSAP timelines check the same query and jump straight to their end state.
+ */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

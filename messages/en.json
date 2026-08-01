@@ -1,0 +1,441 @@
+{
+  "meta": {
+    "localeName": "English",
+    "home": {
+      "title": "YECO CLIMATE — Air-to-water heat pumps",
+      "description": "Energy-efficient heat pumps for homes and businesses: heating, cooling and hot water in one system. R290 natural refrigerant, Full DC Inverter, noise from 39 dB. Installation, service and warranty."
+    },
+    "catalogIndex": {
+      "title": "Product catalogue",
+      "description": "YECO CLIMATE products: residential and commercial heat pumps, heat-pump water heaters, buffer tanks and indirect boilers — with complete technical specifications."
+    }
+  },
+  "nav": {
+    "home": "Home",
+    "why": "Why",
+    "catalog": "Catalogue",
+    "technology": "Technology",
+    "smart": "Control",
+    "faq": "FAQ",
+    "contact": "Contact",
+    "menu": "Menu",
+    "closeMenu": "Close menu",
+    "switchToLight": "Switch to light theme",
+    "switchToDark": "Switch to dark theme",
+    "language": "Language",
+    "callUs": "Call us"
+  },
+  "hero": {
+    "eyebrow": "Air-to-water heat pumps",
+    "title": "<accent>Heat</accent> for your home, taken from nature",
+    "subtitle": "Heating, cooling and hot water from a single unit. R290 natural refrigerant, Full DC Inverter technology and stable operation down to −25 °C.",
+    "primaryCta": "View catalogue",
+    "secondaryCta": "Free consultation",
+    "scroll": "Scroll",
+    "badges": {
+      "eco": "R290 · GWP = 3",
+      "efficiency": "A+++ energy class",
+      "quiet": "From 39 dB",
+      "warranty": "Warranty and service"
+    }
+  },
+  "stats": {
+    "heading": "In numbers",
+    "items": {
+      "followers": {
+        "value": 20000,
+        "suffix": "+",
+        "label": "Instagram followers"
+      },
+      "saving": {
+        "value": 30,
+        "suffix": "%",
+        "label": "Energy saved"
+      },
+      "noise": {
+        "value": 39,
+        "suffix": " dB",
+        "label": "Minimum noise level"
+      },
+      "temperature": {
+        "value": -25,
+        "suffix": " °C",
+        "label": "Stable operation down to"
+      }
+    }
+  },
+  "why": {
+    "eyebrow": "Why a heat pump",
+    "title": "One system, comfort all year round",
+    "lead": "A heat pump doesn't generate heat — it moves it from the outside air. That is why every kilowatt of electricity it consumes turns into 4–5 kW of heat.",
+    "items": {
+      "threeInOne": {
+        "title": "Three jobs, one unit",
+        "text": "Heats in winter, cools in summer and supplies hot water all year. No separate boiler, air conditioner or water heater required."
+      },
+      "efficiency": {
+        "title": "4–5× cheaper than electric heating",
+        "text": "A COP of up to 5.2: consume 1 kW and get up to 5 kW of heat. An electric boiler is always stuck at a ratio of one to one."
+      },
+      "ecology": {
+        "title": "No gas, no exhaust",
+        "text": "There is no combustion, so no flue and no gas line are needed and there is no fire risk. The R290 refrigerant has a global warming potential of just 3."
+      },
+      "comfort": {
+        "title": "Quiet and automatic",
+        "text": "The inverter compressor modulates its output smoothly, with no harsh on/off cycling. Temperature is managed from a mobile app."
+      }
+    }
+  },
+  "catalog": {
+    "eyebrow": "Products",
+    "title": "The YECO CLIMATE catalogue",
+    "lead": "From 12 kW for a private house to 210 kW for industrial sites. Full technical specifications for every model.",
+    "viewAll": "Full catalogue",
+    "viewCategory": "Learn more",
+    "downloadPdf": "Catalogue (PDF, in Russian)",
+    "modelsCount": "{count} models",
+    "seriesCount": "{count} series",
+    "backToCatalog": "Back to catalogue",
+    "specsTitle": "Technical specifications",
+    "specsHint": "Scroll the table sideways",
+    "modelLabel": "Model",
+    "parameterLabel": "Parameter",
+    "unitLabel": "Unit",
+    "requestQuote": "Request a quote",
+    "otherCategories": "Other categories",
+    "categories": {
+      "residential-heat-pumps": {
+        "name": "Residential heat pumps",
+        "short": "12–34 kW",
+        "tagline": "For houses and apartments",
+        "description": "Air-to-water heat pumps running on R290 and R32 refrigerants. Heating, cooling and domestic hot water from 12 kW to 34 kW. Compatible with underfloor heating, radiators and fan coils.",
+        "highlights": {
+          "ecoRefrigerant": "R290 natural refrigerant",
+          "inverterSaving": "Inverter — 30% savings",
+          "quiet": "From 39 dB",
+          "lowTemp": "Operates at −25 °C"
+        }
+      },
+      "commercial-heat-pumps": {
+        "name": "Commercial heat pumps",
+        "short": "50–210 kW",
+        "tagline": "For businesses and large sites",
+        "description": "High-capacity air-to-water heat pumps for hotels, shopping centres, production facilities and apartment blocks. Cascade operation and high-temperature water up to 75 °C.",
+        "highlights": {
+          "highCapacity": "Up to 210 kW",
+          "cascade": "Cascade connection",
+          "highTemp": "Water up to 75 °C",
+          "ecoRefrigerant": "R290 / R32 refrigerant"
+        }
+      },
+      "water-heaters": {
+        "name": "Heat-pump water heaters",
+        "short": "210–320 L",
+        "tagline": "A dedicated hot-water solution",
+        "description": "Water heaters with an integrated heat pump. They use up to 65% less electricity than a conventional electric boiler, with a COP of 5.2 and a sterilisation mode.",
+        "highlights": {
+          "cop52": "COP 5.2",
+          "sterilization": "Sterilisation mode",
+          "enamelTank": "Enamelled tank",
+          "quiet43": "43 dB noise level"
+        }
+      },
+      "buffer-tanks": {
+        "name": "Buffer tanks",
+        "short": "60–500 L",
+        "tagline": "For a stable system",
+        "description": "Buffer tanks made of SUS304 stainless steel. They cut how often the equipment cycles, extend its service life and vent air from the system automatically.",
+        "highlights": {
+          "stainless": "SUS304 stainless steel",
+          "fewerCycles": "Fewer start-stop cycles",
+          "autoAirVent": "Automatic air venting",
+          "insulated": "50 mm insulation"
+        }
+      },
+      "indirect-boilers": {
+        "name": "Indirect boilers",
+        "short": "150–1000 L",
+        "tagline": "Hot water storage",
+        "description": "Duplex 2205 steel cylinders with one or two heat exchangers, plus combined 2-in-1 models. They let a heat pump, solar collector and boiler share a single system.",
+        "highlights": {
+          "duplexTank": "Duplex 2205 tank",
+          "multiSource": "Multiple heat sources",
+          "stableDhw": "Stable hot water",
+          "spaceSaving": "2-in-1 saves space"
+        }
+      }
+    },
+    "series": {
+      "residentialR290": "R290 series",
+      "residentialR32": "R32 series",
+      "commercialR290": "R290 commercial series",
+      "commercialR32": "R32 commercial series",
+      "waterHeaterR290": "R290 water heaters",
+      "bufferTanks": "Buffer tanks",
+      "boilerSingleCoil": "Single-coil boiler",
+      "boilerDoubleCoil": "Double-coil boiler",
+      "boilerCombined": "2-in-1 buffer + boiler"
+    }
+  },
+  "technology": {
+    "eyebrow": "Technology",
+    "title": "Why YECO CLIMATE",
+    "lead": "Behind every unit are engineering choices proven over years of operation.",
+    "items": {
+      "r290": {
+        "title": "R290 — a natural refrigerant",
+        "text": "Zero ozone depletion potential (ODP = 0) and a global warming potential of just 3 — 99% lower than traditional refrigerants. Complies with the EN378 safety standard and F-Gas requirements.",
+        "metric": "GWP = 3"
+      },
+      "inverter": {
+        "title": "Full DC Inverter",
+        "text": "Compressor, fan and water pump are all inverter-driven. The system matches its output to demand continuously instead of cycling on and off, cutting energy use by more than 30%.",
+        "metric": "−30% energy"
+      },
+      "quiet": {
+        "title": "Ultra-quiet operation",
+        "text": "A ten-layer sound-damping system and a biomimetic fan whose blade shape is drawn from natural aerodynamics. Noise starts at 39 dB(A) — quieter than a whispered conversation.",
+        "metric": "39 dB(A)"
+      },
+      "protection": {
+        "title": "Multi-level protection",
+        "text": "A six-layer anti-corrosion coating extends service life by up to 30% (316-hour salt spray test passed). Hydraulic separation, compressor protection, refrigerant leak detection and overheat protection.",
+        "metric": "316-hour test"
+      }
+    },
+    "certificates": "Certificates: CB · CE · PED · ETL · MD · UKCA · RoHS"
+  },
+  "smart": {
+    "eyebrow": "Smart control",
+    "title": "The system always at hand",
+    "lead": "A wired controller, a mobile app and an IoT platform working as one ecosystem.",
+    "items": {
+      "controller": {
+        "title": "Wired controller",
+        "points": [
+          "7\" or 4\" LCD touchscreen",
+          "Multi-language support",
+          "Cascade control of up to 16 units",
+          "Built-in Wi-Fi and 4G module (optional)",
+          "Smart Grid (SG Ready) compatible"
+        ]
+      },
+      "app": {
+        "title": "Mobile app",
+        "points": [
+          "Remote monitoring of the system",
+          "Energy consumption statistics",
+          "Operating schedule configuration",
+          "Multi-zone temperature control",
+          "Manage several sites from one app"
+        ]
+      },
+      "iot": {
+        "title": "IoT platform",
+        "points": [
+          "Equipment data collection",
+          "Analysis of operating parameters",
+          "Remote fault diagnostics",
+          "OTA firmware updates",
+          "Engineering project management"
+        ]
+      }
+    }
+  },
+  "faq": {
+    "eyebrow": "Q&A",
+    "title": "Frequently asked questions",
+    "lead": "Didn't find your answer? Give us a call and our engineer will walk you through it.",
+    "items": [
+      {
+        "question": "Will a heat pump work through an Uzbek winter?",
+        "answer": "Yes. R290 models run stably down to −25 °C and R32 models down to −35 °C. The coldest days in Tashkent and the regions stay within that range, so no backup heat source is needed."
+      },
+      {
+        "question": "How much does it save compared with a gas boiler?",
+        "answer": "A heat pump turns 1 kW of electricity into 4–5 kW of heat. Against an electric boiler that is a 4–5× saving; against gas it depends on the tariff — we prepare a free calculation based on your floor area and insulation."
+      },
+      {
+        "question": "Which capacity do I need?",
+        "answer": "As a rule of thumb, 1 kW per 10 m² for a well-insulated house — so roughly 15–16 kW for 150 m². The exact figure depends on wall construction, glazing area, ceiling height and hot-water demand; our engineer calculates it after surveying the site."
+      },
+      {
+        "question": "Can it connect to my existing radiators?",
+        "answer": "Yes. R290 models heat water to 75 °C, which is enough for conventional radiator systems. Underfloor heating runs at 35 °C, where efficiency is higher still."
+      },
+      {
+        "question": "How do installation and warranty work?",
+        "answer": "We deliver the equipment ourselves and carry out the full installation and commissioning. Warranty and follow-up servicing are provided; terms depend on the model and the site."
+      },
+      {
+        "question": "Are a buffer tank and a boiler mandatory?",
+        "answer": "A buffer tank is not mandatory but is recommended: it reduces compressor cycling and extends equipment life. For domestic hot water you will need either an indirect boiler or a separate heat-pump water heater."
+      },
+      {
+        "question": "What are the electrical requirements?",
+        "answer": "Models from 12 to 18 kW run on a single-phase 220–240 V supply; above 18 kW a three-phase 380–415 V supply is required. The exact requirement is listed in each model's specifications."
+      },
+      {
+        "question": "How long does the equipment last?",
+        "answer": "The six-layer anti-corrosion coating and inverter technology give the units a long service life. With a buffer tank the compressor starts less often, extending it further. An annual preventive inspection is recommended."
+      }
+    ]
+  },
+  "contact": {
+    "eyebrow": "Contact",
+    "title": "We'll size the system for your site",
+    "lead": "Leave a request and our engineer will call you back with the right capacity and an indicative price. The consultation is free.",
+    "form": {
+      "name": "Your name",
+      "namePlaceholder": "First and last name",
+      "phone": "Phone number",
+      "phonePlaceholder": "+998 90 123 45 67",
+      "message": "Additional details",
+      "messagePlaceholder": "Floor area, address or your question",
+      "optional": "optional",
+      "submit": "Send request",
+      "submitting": "Sending…",
+      "successTitle": "Request received",
+      "successText": "We'll get in touch shortly. If it's urgent, please call us directly.",
+      "errorTitle": "Couldn't send",
+      "errorText": "Something went wrong. Please try again or contact us by phone.",
+      "sendAnother": "Send another request",
+      "errors": {
+        "nameRequired": "Please enter your name",
+        "nameTooShort": "Name must be at least 2 characters",
+        "phoneRequired": "Please enter your phone number",
+        "phoneInvalid": "Enter the full number, e.g. +998 90 123 45 67",
+        "messageTooLong": "Message is too long (max 1000 characters)"
+      }
+    },
+    "channels": {
+      "phone": "Phone",
+      "office": "Office",
+      "telegram": "Telegram",
+      "instagram": "Instagram",
+      "youtube": "YouTube",
+      "address": "Address",
+      "viewOnMap": "View on map"
+    }
+  },
+  "footer": {
+    "tagline": "Energy-efficient heat pumps for your home and business.",
+    "navTitle": "Sections",
+    "catalogTitle": "Catalogue",
+    "contactTitle": "Contact",
+    "rights": "All rights reserved.",
+    "developedBy": "Website by"
+  },
+  "common": {
+    "loading": "Loading…",
+    "notFoundTitle": "Page not found",
+    "notFoundText": "The page you're looking for doesn't exist or has moved.",
+    "backHome": "Go home",
+    "errorTitle": "Something went wrong",
+    "errorText": "There was a problem loading this page.",
+    "retry": "Try again",
+    "skipToContent": "Skip to content"
+  },
+  "specs": {
+    "groups": {
+      "general": "General",
+      "heatingA7W35": "Heating (A7/6 °C, W30/35 °C)",
+      "heatingA7W55": "Heating (A7/6 °C, W47/55 °C)",
+      "heatingA12W55": "Heating (A−12/−14 °C, W50/55 °C)",
+      "coolingA35W7": "Cooling (A35/24 °C, W12/7 °C)",
+      "performance": "Performance",
+      "electrical": "Electrical",
+      "construction": "Construction and connections",
+      "acoustics": "Noise level",
+      "operating": "Operating conditions",
+      "materials": "Materials",
+      "connections": "Connections",
+      "dimensions": "Dimensions and weight"
+    },
+    "rows": {
+      "powerSupply": "Power supply",
+      "refrigerant": "Refrigerant type",
+      "heatOutput": "Heating capacity",
+      "powerInput": "Power input",
+      "cop": "Coefficient of performance (COP)",
+      "eer": "Energy efficiency ratio (EER)",
+      "coolingOutput": "Cooling capacity",
+      "erpClass": "ERP energy efficiency class (35 °C / 55 °C)",
+      "ratedPowerInput": "Rated power input",
+      "ratedCurrent": "Rated current",
+      "maxPowerInput": "Maximum power input",
+      "maxCurrent": "Maximum current",
+      "ipClass": "IP protection class",
+      "electricShockClass": "Electric shock protection class",
+      "waterFlow": "Water flow rate",
+      "fanCount": "Number of fans",
+      "fanMotorCount": "Number of fan motors",
+      "fanMotorType": "Fan motor type",
+      "compressor": "Compressor",
+      "compressorCount": "Number of compressors",
+      "circulationPump": "Circulation pump",
+      "expansionValve": "Expansion valve",
+      "airflowDirection": "Airflow direction",
+      "waterPipeConnection": "Water pipe connection",
+      "waterConnection": "Water connection",
+      "waterPressureLoss": "Water pressure loss",
+      "pressureDropRated": "Pressure drop at rated flow",
+      "maxPressure": "Maximum allowable pressure",
+      "noise": "Noise level",
+      "noise1m": "Noise level at 1 m",
+      "noise3m": "Noise level at 3 m",
+      "maxOutletWaterTemp": "Maximum outlet water temperature",
+      "opTemp": "Operating temperature range",
+      "opTempHeating": "Operating temperature (heating)",
+      "opTempCooling": "Operating temperature (cooling)",
+      "netWeight": "Net weight",
+      "grossWeight": "Gross weight",
+      "netDimensions": "Dimensions (L×W×H)",
+      "packedDimensions": "Packed dimensions (L×W×H)",
+      "tankVolume": "Water tank volume",
+      "heatExchanger": "Heat exchanger",
+      "defrostMethod": "Defrost method",
+      "waterproofClass": "Moisture protection class",
+      "maxTankPressure": "Maximum tank pressure",
+      "outerCase": "Outer casing",
+      "airFlow": "Air flow rate",
+      "airOutlet": "Air outlet",
+      "ductDiameter": "Duct diameter",
+      "electricHeaterPower": "Electric heater power",
+      "electricHeaterCurrent": "Electric heater current",
+      "waterPipeDiameter": "Water pipe diameter",
+      "defaultWaterTemp": "Default water temperature",
+      "maxWaterTemp": "Maximum water temperature",
+      "ambientTemp": "Ambient operating temperature",
+      "loadingQty": "Container loading (20GP/40HQ)",
+      "innerTankMaterial": "Inner tank material",
+      "outerCaseMaterial": "Outer casing material",
+      "insulation": "Thermal insulation",
+      "insulationThickness": "Insulation thickness",
+      "maxWorkingPressure": "Maximum working pressure",
+      "coilMaterial": "Coil material",
+      "coilType": "Coil type",
+      "coldInletHotOutlet": "Cold inlet / hot outlet",
+      "coilCirculationIO": "Coil circulation inlet/outlet",
+      "circulationIO": "Circulation inlet/outlet",
+      "electricHeater": "Electric heater",
+      "thermostat": "Thermostat",
+      "productSize": "Product size",
+      "packageSize": "Package size"
+    },
+    "values": {
+      "vertical": "vertical",
+      "horizontal": "horizontal",
+      "metal": "metal",
+      "electronic": "electronic",
+      "microchannel": "microchannel",
+      "fourWayValve": "via 4-way valve",
+      "nonDucted": "non-ducted",
+      "optional": "optional",
+      "galvanizedPainted": "painted galvanised steel",
+      "hcfcFreeFoam": "HCFC-free foam",
+      "smoothOrCorrugated": "smooth tube | corrugated"
+    }
+  }
+}

@@ -1,0 +1,441 @@
+{
+  "meta": {
+    "localeName": "O'zbekcha",
+    "home": {
+      "title": "YECO CLIMATE — Havo-suv issiqlik nasoslari",
+      "description": "Uy va biznes uchun energiya tejamkor issiqlik nasoslari: isitish, sovutish va issiq suv bitta tizimda. R290 ekologik xladagent, Full DC Inverter, 39 dB dan past shovqin. O'rnatish, servis va kafolat."
+    },
+    "catalogIndex": {
+      "title": "Mahsulotlar katalogi",
+      "description": "YECO CLIMATE mahsulotlari: uy va sanoat issiqlik nasoslari, issiqlik nasosli suv isitkichlar, bufer sig'imlar va kosvenniy boylerlar — to'liq texnik xususiyatlari bilan."
+    }
+  },
+  "nav": {
+    "home": "Bosh sahifa",
+    "why": "Nima uchun",
+    "catalog": "Katalog",
+    "technology": "Texnologiya",
+    "smart": "Boshqaruv",
+    "faq": "Savollar",
+    "contact": "Aloqa",
+    "menu": "Menyu",
+    "closeMenu": "Menyuni yopish",
+    "switchToLight": "Yorug' rejimga o'tish",
+    "switchToDark": "Qorong'i rejimga o'tish",
+    "language": "Til",
+    "callUs": "Qo'ng'iroq qilish"
+  },
+  "hero": {
+    "eyebrow": "Havo-suv issiqlik nasoslari",
+    "title": "Uyingizga tabiatdan olingan <accent>issiqlik</accent>",
+    "subtitle": "Bitta qurilma bilan isitish, sovutish va issiq suv. R290 tabiiy xladagent, Full DC Inverter texnologiyasi va −25 °C gacha barqaror ishlash.",
+    "primaryCta": "Katalogni ko'rish",
+    "secondaryCta": "Bepul konsultatsiya",
+    "scroll": "Pastga",
+    "badges": {
+      "eco": "R290 · GWP = 3",
+      "efficiency": "A+++ energiya klassi",
+      "quiet": "39 dB dan past",
+      "warranty": "Kafolat va servis"
+    }
+  },
+  "stats": {
+    "heading": "Raqamlarda",
+    "items": {
+      "followers": {
+        "value": 20000,
+        "suffix": "+",
+        "label": "Instagram obunachilari"
+      },
+      "saving": {
+        "value": 30,
+        "suffix": "%",
+        "label": "Energiya tejamkorligi"
+      },
+      "noise": {
+        "value": 39,
+        "suffix": " dB",
+        "label": "Minimal shovqin darajasi"
+      },
+      "temperature": {
+        "value": -25,
+        "suffix": " °C",
+        "label": "Barqaror ishlash harorati"
+      }
+    }
+  },
+  "why": {
+    "eyebrow": "Nima uchun issiqlik nasosi",
+    "title": "Bitta tizim — yil bo'yi qulaylik",
+    "lead": "Issiqlik nasosi issiqlikni ishlab chiqarmaydi — uni havodan ko'chiradi. Shuning uchun sarflagan har 1 kVt elektr energiyasi 4–5 kVt issiqlikka aylanadi.",
+    "items": {
+      "threeInOne": {
+        "title": "Uch vazifa bitta qurilmada",
+        "text": "Qishda isitadi, yozda sovutadi, yil davomida issiq suv beradi. Alohida qozon, konditsioner va boyler kerak emas."
+      },
+      "efficiency": {
+        "title": "Elektrga qaraganda 4–5 barobar tejamkor",
+        "text": "COP koeffitsienti 5.2 gacha: 1 kVt iste'mol qilib 5 kVt gacha issiqlik olasiz. Elektr qozonda bu ko'rsatkich har doim 1 ga teng."
+      },
+      "ecology": {
+        "title": "Gaz yo'q, tutun yo'q",
+        "text": "Yonish jarayoni bo'lmagani uchun mo'ri, gaz quvuri va yong'in xavfi yo'q. R290 xladagentining global isitish potensiali atigi 3 ga teng."
+      },
+      "comfort": {
+        "title": "Sokin va avtomatik",
+        "text": "Inverter kompressor quvvatni sozlaydi — keskin yoqilib-o'chish yo'q. Harorat telefon ilovasi orqali boshqariladi."
+      }
+    }
+  },
+  "catalog": {
+    "eyebrow": "Mahsulotlar",
+    "title": "YECO CLIMATE katalogi",
+    "lead": "Uy uchun 12 kVt dan sanoat obyektlari uchun 210 kVt gacha. Har bir modelning to'liq texnik xususiyatlari.",
+    "viewAll": "Butun katalog",
+    "viewCategory": "Batafsil",
+    "downloadPdf": "Katalog (PDF, rus tilida)",
+    "modelsCount": "{count} ta model",
+    "seriesCount": "{count} ta seriya",
+    "backToCatalog": "Katalogga qaytish",
+    "specsTitle": "Texnik xususiyatlar",
+    "specsHint": "Jadvalni yon tomonga suring",
+    "modelLabel": "Model",
+    "parameterLabel": "Parametr",
+    "unitLabel": "O'lchov",
+    "requestQuote": "Narxni so'rash",
+    "otherCategories": "Boshqa kategoriyalar",
+    "categories": {
+      "residential-heat-pumps": {
+        "name": "Uy issiqlik nasoslari",
+        "short": "12–34 kVt",
+        "tagline": "Xususiy uylar va kvartiralar uchun",
+        "description": "R290 va R32 xladagentli havo-suv issiqlik nasoslari. Isitish, sovutish va issiq suv ta'minoti — 12 kVt dan 34 kVt gacha quvvat oralig'ida. Issiq pol, radiator va fankoyl tizimlariga mos.",
+        "highlights": {
+          "ecoRefrigerant": "R290 tabiiy xladagent",
+          "inverterSaving": "Inverter — 30% tejamkorlik",
+          "quiet": "39 dB dan boshlab",
+          "lowTemp": "−25 °C da ishlaydi"
+        }
+      },
+      "commercial-heat-pumps": {
+        "name": "Sanoat issiqlik nasoslari",
+        "short": "50–210 kVt",
+        "tagline": "Biznes va yirik obyektlar uchun",
+        "description": "Mehmonxona, savdo markazi, ishlab chiqarish va ko'p qavatli binolar uchun yuqori quvvatli havo-suv issiqlik nasoslari. Kaskad rejimi va 75 °C gacha yuqori haroratli suv.",
+        "highlights": {
+          "highCapacity": "210 kVt gacha quvvat",
+          "cascade": "Kaskad ulash",
+          "highTemp": "75 °C gacha suv",
+          "ecoRefrigerant": "R290 / R32 xladagent"
+        }
+      },
+      "water-heaters": {
+        "name": "Issiqlik nasosli suv isitkichlar",
+        "short": "210–320 L",
+        "tagline": "Issiq suv uchun alohida yechim",
+        "description": "Ichiga o'rnatilgan issiqlik nasosi bilan ishlaydigan suv isitkichlar. Oddiy elektr boylerga qaraganda 65% gacha kam elektr sarflaydi, COP 5.2 va sterilizatsiya rejimiga ega.",
+        "highlights": {
+          "cop52": "COP 5.2",
+          "sterilization": "Sterilizatsiya rejimi",
+          "enamelTank": "Emallangan bak",
+          "quiet43": "43 dB shovqin"
+        }
+      },
+      "buffer-tanks": {
+        "name": "Bufer sig'imlar",
+        "short": "60–500 L",
+        "tagline": "Tizim barqarorligi uchun",
+        "description": "Zanglamas po'latdan (SUS304) tayyorlangan bufer baklar. Qurilmaning yoqilib-o'chish chastotasini kamaytiradi, xizmat muddatini uzaytiradi va tizimdan havoni avtomatik chiqaradi.",
+        "highlights": {
+          "stainless": "SUS304 zanglamas po'lat",
+          "fewerCycles": "Kam yoqilib-o'chish",
+          "autoAirVent": "Avtomatik havo chiqarish",
+          "insulated": "50 mm issiqlik izolyatsiyasi"
+        }
+      },
+      "indirect-boilers": {
+        "name": "Kosvenniy boylerlar",
+        "short": "150–1000 L",
+        "tagline": "Issiq suv zaxirasi",
+        "description": "Bir yoki ikki zmeevikli duplex2205 po'lat boylerlar hamda 2v1 kombinatsiyalangan modellar. Issiqlik nasosi, quyosh kollektori va qozonni bitta tizimda birlashtirish imkonini beradi.",
+        "highlights": {
+          "duplexTank": "Duplex 2205 bak",
+          "multiSource": "Bir nechta issiqlik manbai",
+          "stableDhw": "Barqaror issiq suv",
+          "spaceSaving": "2v1 — joy tejamkor"
+        }
+      }
+    },
+    "series": {
+      "residentialR290": "R290 seriyasi",
+      "residentialR32": "R32 seriyasi",
+      "commercialR290": "R290 sanoat seriyasi",
+      "commercialR32": "R32 sanoat seriyasi",
+      "waterHeaterR290": "R290 suv isitkichlar",
+      "bufferTanks": "Bufer sig'imlar",
+      "boilerSingleCoil": "1 zmeevikli boyler",
+      "boilerDoubleCoil": "2 zmeevikli boyler",
+      "boilerCombined": "2v1 bufer + boyler"
+    }
+  },
+  "technology": {
+    "eyebrow": "Texnologiya",
+    "title": "Nima uchun aynan YECO CLIMATE",
+    "lead": "Har bir qurilma ichida yillar davomida sinovdan o'tgan yechimlar turadi.",
+    "items": {
+      "r290": {
+        "title": "R290 — tabiiy xladagent",
+        "text": "Ozon qatlamini buzish potensiali nolga teng (ODP = 0), global isitish potensiali atigi 3 — an'anaviy xladagentlarga qaraganda 99% past. EN378 xavfsizlik standartiga va F-Gas talablariga mos.",
+        "metric": "GWP = 3"
+      },
+      "inverter": {
+        "title": "Full DC Inverter",
+        "text": "Kompressor, ventilator va suv nasosi — uchalasi ham inverterli. Tizim kerakli quvvatni uzluksiz sozlaydi, doimiy yoqilib-o'chish yo'q. Natijada energiya sarfi 30% dan ortiq kamayadi.",
+        "metric": "−30% energiya"
+      },
+      "quiet": {
+        "title": "Ultra-sokin ishlash",
+        "text": "10 qatlamli shovqin bostirish tizimi va tabiiy aerodinamikadan ilhomlangan biomimetik ventilator. Shovqin darajasi 39 dB(A) dan boshlanadi — bu tungi kutubxonadagi sukunatga teng.",
+        "metric": "39 dB(A)"
+      },
+      "protection": {
+        "title": "Ko'p bosqichli himoya",
+        "text": "6 qatlamli antikorroziya qoplamasi xizmat muddatini 30% ga uzaytiradi (316 soatlik tuz tumani sinovidan o'tgan). Gidravlik ajratish, kompressor himoyasi, xladagent sizishi detektori va qizib ketishdan himoya.",
+        "metric": "316 soat sinov"
+      }
+    },
+    "certificates": "Sertifikatlar: CB · CE · PED · ETL · MD · UKCA · RoHS"
+  },
+  "smart": {
+    "eyebrow": "Aqlli boshqaruv",
+    "title": "Tizim doim qo'lingizda",
+    "lead": "Simli kontroller, mobil ilova va IoT platformasi — uchtasi bitta ekotizimda ishlaydi.",
+    "items": {
+      "controller": {
+        "title": "Simli kontroller",
+        "points": [
+          "7\" yoki 4\" LCD sensorli ekran",
+          "Bir nechta tilni qo'llab-quvvatlaydi",
+          "16 tagacha blokni kaskad boshqarish",
+          "O'rnatilgan Wi-Fi va 4G moduli (opsiya)",
+          "Smart Grid (SG Ready) bilan mos"
+        ]
+      },
+      "app": {
+        "title": "Mobil ilova",
+        "points": [
+          "Tizim ishlashini masofadan kuzatish",
+          "Energiya sarfi statistikasi",
+          "Ish jadvalini sozlash",
+          "Ko'p zonali harorat boshqaruvi",
+          "Bir nechta obyektni bitta ilovadan boshqarish"
+        ]
+      },
+      "iot": {
+        "title": "IoT platformasi",
+        "points": [
+          "Uskuna haqida ma'lumot yig'ish",
+          "Ish parametrlarini tahlil qilish",
+          "Nosozliklarni masofadan diagnostika",
+          "OTA dasturiy ta'minot yangilanishi",
+          "Muhandislik loyihalarini boshqarish"
+        ]
+      }
+    }
+  },
+  "faq": {
+    "eyebrow": "Savol-javob",
+    "title": "Ko'p beriladigan savollar",
+    "lead": "Javobini topa olmadingizmi? Qo'ng'iroq qiling — muhandisimiz batafsil tushuntiradi.",
+    "items": [
+      {
+        "question": "Issiqlik nasosi qishda O'zbekiston sharoitida ishlaydimi?",
+        "answer": "Ha. R290 modellari −25 °C gacha, R32 modellari esa −35 °C gacha barqaror ishlaydi. Toshkent va viloyatlardagi eng sovuq kunlar ham bu diapazondan chiqmaydi, shuning uchun qo'shimcha isitish manbai talab qilinmaydi."
+      },
+      {
+        "question": "Gaz qozoniga nisbatan qancha tejaydi?",
+        "answer": "Issiqlik nasosi sarflagan 1 kVt elektrdan 4–5 kVt issiqlik oladi. Elektr qozonga nisbatan tejamkorlik 4–5 barobar, gaz qozoniga nisbatan esa tarifga bog'liq — hisob-kitobni obyektingiz maydoni va izolyatsiyasi asosida bepul tayyorlab beramiz."
+      },
+      {
+        "question": "Qaysi quvvatdagi model kerak?",
+        "answer": "Taxminiy hisob: yaxshi izolyatsiyalangan uy uchun har 10 m² ga 1 kVt. Ya'ni 150 m² uyga taxminan 15–16 kVt. Aniq quvvat devor materiali, deraza maydoni, shift balandligi va issiq suv ehtiyojiga bog'liq — muhandisimiz obyektni ko'rib hisoblab beradi."
+      },
+      {
+        "question": "Mavjud radiatorlarga ulash mumkinmi?",
+        "answer": "Ha. R290 modellari suvni 75 °C gacha isitadi — bu an'anaviy radiator tizimlari uchun yetarli. Issiq pol tizimida esa 35 °C rejimi ishlatiladi va bu holda tejamkorlik yanada yuqori bo'ladi."
+      },
+      {
+        "question": "O'rnatish va kafolat qanday?",
+        "answer": "Qurilmani o'zimiz yetkazib beramiz va to'liq o'rnatib, ishga tushirib beramiz. Kafolat va keyingi servis xizmati ta'minlanadi — shartlar model va obyektga qarab belgilanadi."
+      },
+      {
+        "question": "Bufer bak va boyler shartmi?",
+        "answer": "Bufer bak shart emas, lekin tavsiya etiladi: u kompressorning tez-tez yoqilib-o'chishini kamaytiradi va uskuna xizmat muddatini uzaytiradi. Issiq suv uchun esa kosvenniy boyler yoki alohida issiqlik nasosli suv isitkich kerak bo'ladi."
+      },
+      {
+        "question": "Elektr tarmog'iga qanday talab bor?",
+        "answer": "12–18 kVt modellar bir fazali 220–240 V tarmoqda ishlaydi, 18 kVt dan yuqori modellar uchun uch fazali 380–415 V kerak. Aniq talab tanlangan modelning texnik xususiyatlarida ko'rsatilgan."
+      },
+      {
+        "question": "Uskuna qancha xizmat qiladi?",
+        "answer": "6 qatlamli antikorroziya qoplamasi va inverter texnologiyasi hisobiga uskuna uzoq xizmat qiladi. Bufer bak qo'shilsa, kompressor kamroq yoqiladi va resurs yanada uzayadi. Yiliga bir marta profilaktika ko'rigi tavsiya etiladi."
+      }
+    ]
+  },
+  "contact": {
+    "eyebrow": "Aloqa",
+    "title": "Obyektingiz uchun hisob-kitob qilib beramiz",
+    "lead": "Ariza qoldiring — muhandisimiz bog'lanib, uyingiz yoki obyektingizga mos quvvatni va taxminiy narxni aytadi. Konsultatsiya bepul.",
+    "form": {
+      "name": "Ismingiz",
+      "namePlaceholder": "Ism va familiya",
+      "phone": "Telefon raqamingiz",
+      "phonePlaceholder": "+998 90 123 45 67",
+      "message": "Qo'shimcha ma'lumot",
+      "messagePlaceholder": "Obyekt maydoni, manzil yoki savolingiz",
+      "optional": "ixtiyoriy",
+      "submit": "Ariza yuborish",
+      "submitting": "Yuborilmoqda…",
+      "successTitle": "Arizangiz qabul qilindi",
+      "successText": "Tez orada siz bilan bog'lanamiz. Shoshilinch bo'lsa, to'g'ridan-to'g'ri qo'ng'iroq qiling.",
+      "errorTitle": "Yuborib bo'lmadi",
+      "errorText": "Xatolik yuz berdi. Iltimos, qayta urinib ko'ring yoki telefon orqali bog'laning.",
+      "sendAnother": "Yana ariza yuborish",
+      "errors": {
+        "nameRequired": "Ismingizni kiriting",
+        "nameTooShort": "Ism kamida 2 ta harfdan iborat bo'lsin",
+        "phoneRequired": "Telefon raqamini kiriting",
+        "phoneInvalid": "Raqamni to'liq kiriting, masalan +998 90 123 45 67",
+        "messageTooLong": "Xabar juda uzun (1000 belgidan kam bo'lsin)"
+      }
+    },
+    "channels": {
+      "phone": "Telefon",
+      "office": "Ofis raqami",
+      "telegram": "Telegram",
+      "instagram": "Instagram",
+      "youtube": "YouTube",
+      "address": "Manzil",
+      "viewOnMap": "Xaritada ko'rish"
+    }
+  },
+  "footer": {
+    "tagline": "Uyingiz va ishxonangiz uchun energiya tejamkor issiqlik nasoslari.",
+    "navTitle": "Bo'limlar",
+    "catalogTitle": "Katalog",
+    "contactTitle": "Aloqa",
+    "rights": "Barcha huquqlar himoyalangan.",
+    "developedBy": "Sayt ishlab chiquvchisi"
+  },
+  "common": {
+    "loading": "Yuklanmoqda…",
+    "notFoundTitle": "Sahifa topilmadi",
+    "notFoundText": "Siz izlagan sahifa mavjud emas yoki ko'chirilgan.",
+    "backHome": "Bosh sahifaga",
+    "errorTitle": "Nimadir xato ketdi",
+    "errorText": "Sahifani yuklashda muammo yuz berdi.",
+    "retry": "Qayta urinish",
+    "skipToContent": "Asosiy mazmunga o'tish"
+  },
+  "specs": {
+    "groups": {
+      "general": "Umumiy",
+      "heatingA7W35": "Isitish (A7/6 °C, W30/35 °C)",
+      "heatingA7W55": "Isitish (A7/6 °C, W47/55 °C)",
+      "heatingA12W55": "Isitish (A−12/−14 °C, W50/55 °C)",
+      "coolingA35W7": "Sovutish (A35/24 °C, W12/7 °C)",
+      "performance": "Ish ko'rsatkichlari",
+      "electrical": "Elektr ko'rsatkichlari",
+      "construction": "Konstruksiya va ulanishlar",
+      "acoustics": "Shovqin darajasi",
+      "operating": "Ish sharoitlari",
+      "materials": "Materiallar",
+      "connections": "Ulanishlar",
+      "dimensions": "O'lcham va vazn"
+    },
+    "rows": {
+      "powerSupply": "Elektr ta'minoti",
+      "refrigerant": "Xladagent turi",
+      "heatOutput": "Issiqlik quvvati",
+      "powerInput": "Iste'mol quvvati",
+      "cop": "Samaradorlik koeffitsienti (COP)",
+      "eer": "Energiya samaradorligi (EER)",
+      "coolingOutput": "Sovutish quvvati",
+      "erpClass": "ERP energiya samaradorligi klassi (35 °C / 55 °C)",
+      "ratedPowerInput": "Nominal iste'mol quvvati",
+      "ratedCurrent": "Nominal iste'mol toki",
+      "maxPowerInput": "Maksimal iste'mol quvvati",
+      "maxCurrent": "Maksimal tok",
+      "ipClass": "IP himoya klassi",
+      "electricShockClass": "Elektr tokidan himoya klassi",
+      "waterFlow": "Suv sarfi",
+      "fanCount": "Ventilatorlar soni",
+      "fanMotorCount": "Ventilator dvigatellari soni",
+      "fanMotorType": "Ventilator dvigateli turi",
+      "compressor": "Kompressor",
+      "compressorCount": "Kompressorlar soni",
+      "circulationPump": "Sirkulyatsiya nasosi",
+      "expansionValve": "Kengaytiruvchi klapan",
+      "airflowDirection": "Havo oqimi yo'nalishi",
+      "waterPipeConnection": "Suv quvuri ulanishi",
+      "waterConnection": "Suv ulanishi",
+      "waterPressureLoss": "Suv bosimi yo'qotilishi",
+      "pressureDropRated": "Nominal sarfda bosim yo'qotilishi",
+      "maxPressure": "Maksimal ruxsat etilgan bosim",
+      "noise": "Shovqin darajasi",
+      "noise1m": "Shovqin darajasi (1 m masofada)",
+      "noise3m": "Shovqin darajasi (3 m masofada)",
+      "maxOutletWaterTemp": "Chiqishdagi maksimal suv harorati",
+      "opTemp": "Ish harorati diapazoni",
+      "opTempHeating": "Ish harorati (isitish rejimi)",
+      "opTempCooling": "Ish harorati (sovutish rejimi)",
+      "netWeight": "Netto vazn",
+      "grossWeight": "Brutto vazn",
+      "netDimensions": "Gabaritlar (U×E×B)",
+      "packedDimensions": "Qadoqdagi gabaritlar (U×E×B)",
+      "tankVolume": "Suv bakining hajmi",
+      "heatExchanger": "Issiqlik almashtirgich",
+      "defrostMethod": "Muzdan tozalash usuli",
+      "waterproofClass": "Namlikdan himoya klassi",
+      "maxTankPressure": "Bakdagi maksimal bosim",
+      "outerCase": "Tashqi korpus",
+      "airFlow": "Havo sarfi",
+      "airOutlet": "Havo chiqishi",
+      "ductDiameter": "Havo o'tkazgich diametri",
+      "electricHeaterPower": "Elektr isitkich quvvati",
+      "electricHeaterCurrent": "Elektr isitkich toki",
+      "waterPipeDiameter": "Suv quvuri diametri",
+      "defaultWaterTemp": "Standart suv harorati",
+      "maxWaterTemp": "Maksimal suv harorati",
+      "ambientTemp": "Atrof-muhit harorati",
+      "loadingQty": "Konteynerga yuklash (20GP/40HQ)",
+      "innerTankMaterial": "Ichki bak materiali",
+      "outerCaseMaterial": "Tashqi korpus materiali",
+      "insulation": "Issiqlik izolyatsiyasi",
+      "insulationThickness": "Izolyatsiya qalinligi",
+      "maxWorkingPressure": "Maksimal ish bosimi",
+      "coilMaterial": "Zmeevik materiali",
+      "coilType": "Zmeevik turi",
+      "coldInletHotOutlet": "Sovuq suv kirishi / issiq suv chiqishi",
+      "coilCirculationIO": "Zmeevik sirkulyatsiyasi kirish/chiqish",
+      "circulationIO": "Sirkulyatsiya kirish/chiqish",
+      "electricHeater": "Elektr isitkich",
+      "thermostat": "Termostat",
+      "productSize": "Mahsulot o'lchami",
+      "packageSize": "Qadoq o'lchami"
+    },
+    "values": {
+      "vertical": "vertikal",
+      "horizontal": "gorizontal",
+      "metal": "metall",
+      "electronic": "elektron",
+      "microchannel": "mikrokanal",
+      "fourWayValve": "4 yo'lli klapan orqali",
+      "nonDucted": "kanalsiz",
+      "optional": "opsiya",
+      "galvanizedPainted": "bo'yalgan galvanizlangan po'lat",
+      "hcfcFreeFoam": "HCFC-siz ko'pik",
+      "smoothOrCorrugated": "silliq quvurli | gofrirlangan"
+    }
+  }
+}

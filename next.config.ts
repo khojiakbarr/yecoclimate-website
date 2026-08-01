@@ -1,7 +1,13 @@
+import createNextIntlPlugin from "next-intl/plugin";
 import type { NextConfig } from "next";
 
+const withNextIntl = createNextIntlPlugin("./src/i18n/request.ts");
+
 const nextConfig: NextConfig = {
-  /* config options here */
+  images: {
+    // All imagery is local and already encoded as WebP.
+    formats: ["image/webp"],
+  },
 };
 
-export default nextConfig;
+export default withNextIntl(nextConfig);
