@@ -17,6 +17,10 @@ let registered = false;
 export function ensureGsap(): typeof gsap {
   if (!registered && typeof window !== "undefined") {
     gsap.registerPlugin(ScrollTrigger, ScrollToPlugin);
+    // A mobile browser hiding or showing its address bar fires a resize. Left
+    // alone, every one of those refreshes the triggers and re-measures the
+    // page, which reads as the layout twitching while you scroll.
+    ScrollTrigger.config({ ignoreMobileResize: true });
     registered = true;
   }
   return gsap;

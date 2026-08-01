@@ -83,7 +83,7 @@ export default async function LocaleLayout({
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
         <script dangerouslySetInnerHTML={{ __html: INTRO_INIT_SCRIPT }} />
       </head>
-      <body className="min-h-dvh">
+      <body className="min-h-svh">
         <NextIntlClientProvider>
           <ThemeProvider>
             <a

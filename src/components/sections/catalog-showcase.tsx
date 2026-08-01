@@ -131,7 +131,7 @@ export function CatalogShowcase() {
       />
 
       {/*
-       * The pinned layout is height-bound: `h-dvh` rather than `min-h-dvh`, with
+       * The pinned layout is height-bound: `h-svh` rather than `min-h-*`, with
        * the grid taking the leftover space. With a minimum height the content
        * could grow past the viewport, and since the section is pinned the
        * overflow was simply cut off — clipping the product render.
@@ -140,7 +140,7 @@ export function CatalogShowcase() {
        * The extra top padding clears the fixed header: once pinned, the section
        * sits at the viewport top and `main`'s offset no longer protects it.
        */}
-      <div className="mx-auto flex w-full max-w-[90rem] flex-col px-5 py-20 sm:px-8 lg:h-dvh lg:justify-center lg:pt-28 lg:pb-12">
+      <div className="mx-auto flex w-full max-w-[90rem] flex-col px-5 py-20 sm:px-8 lg:h-svh lg:justify-center lg:pt-28 lg:pb-12">
         <SectionHeading
           eyebrow={t("eyebrow")}
           title={t("title")}

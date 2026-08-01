@@ -89,7 +89,10 @@ export function Hero() {
   return (
     <section
       ref={sectionRef}
-      className="relative isolate flex min-h-[calc(100dvh-4.5rem)] items-center overflow-hidden"
+      // `svh`, not `dvh`: the dynamic unit tracks the mobile browser's address
+      // bar sliding in and out, so anything sized against it resizes on every
+      // scroll and drags the layout with it.
+      className="relative isolate flex min-h-[calc(100svh-4.5rem)] items-center overflow-hidden"
     >
       <div ref={backdropRef} className="absolute inset-0 -z-20">
         <Image
@@ -172,7 +175,7 @@ export function Hero() {
             beside the headline on short phones rather than running off. */}
         <div
           ref={unitRef}
-          className="relative mx-auto max-h-[30dvh] w-full max-w-[19rem] sm:max-h-[38dvh] sm:max-w-md lg:max-h-none lg:max-w-2xl"
+          className="relative mx-auto max-h-[30svh] w-full max-w-[19rem] sm:max-h-[38svh] sm:max-w-md lg:max-h-none lg:max-w-2xl"
         >
           <div
             aria-hidden="true"
@@ -185,7 +188,7 @@ export function Hero() {
             height={765}
             priority
             sizes="(max-width: 1024px) 90vw, 45vw"
-            className="mx-auto max-h-[30dvh] w-full object-contain drop-shadow-[0_32px_64px_rgb(0_0_0/0.45)] sm:max-h-[38dvh] lg:max-h-none lg:h-auto"
+            className="mx-auto max-h-[30svh] w-full object-contain drop-shadow-[0_32px_64px_rgb(0_0_0/0.45)] sm:max-h-[38svh] lg:max-h-none lg:h-auto"
           />
         </div>
       </div>
