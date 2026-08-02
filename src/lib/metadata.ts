@@ -29,6 +29,25 @@ const OG_IMAGE = {
   alt: SITE_NAME,
 } as const;
 
+/**
+ * Drops the brand from a page title, from either end.
+ *
+ * Search results want the brand in the title, but link previews already show it
+ * as the site name — leaving it in makes Telegram print "YECO CLIMATE" twice,
+ * once above the heading and once inside it.
+ *
+ * @example
+ * stripBrand("YECO CLIMATE — Havo-suv issiqlik nasoslari") // "Havo-suv issiqlik nasoslari"
+ * stripBrand("Bufer sig'imlar — YECO CLIMATE")             // "Bufer sig'imlar"
+ */
+function stripBrand(title: string): string {
+  const trimmed = title
+    .replace(new RegExp(`^${SITE_NAME}\\s*[—–-]\\s*`, "i"), "")
+    .replace(new RegExp(`\\s*[—–-]\\s*${SITE_NAME}$`, "i"), "")
+    .trim();
+  return trimmed || title;
+}
+
 type BuildMetadataOptions = {
   locale: Locale;
   title: string;
@@ -78,7 +97,7 @@ export function buildMetadata({
     openGraph: {
       type: "website",
       siteName: SITE_NAME,
-      title,
+      title: stripBrand(title),
       description,
       url: canonical,
       locale,
@@ -86,7 +105,7 @@ export function buildMetadata({
     },
     twitter: {
       card: "summary_large_image",
-      title,
+      title: stripBrand(title),
       description,
       images: [OG_IMAGE.url],
     },

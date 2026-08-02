@@ -26,6 +26,17 @@ export function ensureGsap(): typeof gsap {
   return gsap;
 }
 
+/**
+ * Re-measures every ScrollTrigger on the next frame.
+ *
+ * Switching locale re-renders the page in place; triggers built during that
+ * render can capture positions from the outgoing layout and end up anchored to
+ * the wrong scroll offset. Waiting a frame lets the new layout settle first.
+ */
+export function refreshScrollTriggers(): void {
+  requestAnimationFrame(() => ScrollTrigger.refresh());
+}
+
 /** Offset anchor targets by the fixed header's height. */
 export const HEADER_OFFSET = 96;
 

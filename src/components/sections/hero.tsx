@@ -1,7 +1,7 @@
 "use client";
 
 import { useGSAP } from "@gsap/react";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import Image from "next/image";
 import { useRef } from "react";
 
@@ -11,6 +11,7 @@ import {
   EASE,
   ensureGsap,
   prefersReducedMotion,
+  refreshScrollTriggers,
 } from "@/lib/motion";
 
 const BADGE_KEYS = ["eco", "efficiency", "quiet", "warranty"] as const;
@@ -24,6 +25,7 @@ const BADGE_KEYS = ["eco", "efficiency", "quiet", "warranty"] as const;
  */
 export function Hero() {
   const t = useTranslations("hero");
+  const locale = useLocale();
   const sectionRef = useRef<HTMLElement>(null);
   const backdropRef = useRef<HTMLDivElement>(null);
   const unitRef = useRef<HTMLDivElement>(null);
@@ -78,12 +80,34 @@ export function Hero() {
           scrub: 0.6,
         },
       });
+      // `fromTo`, not `to`: a `to` tween takes its start value from whatever the
+      // element currently carries. Switching locale re-renders the page in
+      // place and can leave a half-scrubbed transform behind, which a `to`
+      // would then adopt as its resting state — so the backdrop stayed pushed
+      // down even with the page scrolled to the top.
       parallax
-        .to(backdropRef.current, { yPercent: 16, scale: 1.08, ease: "none" }, 0)
-        .to(unitRef.current, { yPercent: -12, ease: "none" }, 0)
-        .to(copyRef.current, { yPercent: -28, opacity: 0.25, ease: "none" }, 0);
+        .fromTo(
+          backdropRef.current,
+          { yPercent: 0, scale: 1 },
+          { yPercent: 10, scale: 1.08, ease: "none" },
+          0,
+        )
+        .fromTo(
+          unitRef.current,
+          { yPercent: 0 },
+          { yPercent: -12, ease: "none" },
+          0,
+        )
+        .fromTo(
+          copyRef.current,
+          { yPercent: 0, opacity: 1 },
+          { yPercent: -28, opacity: 0.25, ease: "none" },
+          0,
+        );
+
+      refreshScrollTriggers();
     },
-    { scope: sectionRef },
+    { scope: sectionRef, dependencies: [locale], revertOnUpdate: true },
   );
 
   return (
@@ -94,7 +118,14 @@ export function Hero() {
       // scroll and drags the layout with it.
       className="relative isolate flex min-h-[calc(100svh-4.5rem)] items-center overflow-hidden"
     >
-      <div ref={backdropRef} className="absolute inset-0 -z-20">
+      {/*
+       * Taller than the section it fills. The parallax drifts this layer
+       * downwards, and with a flush `inset-0` that drift exposed bare
+       * background along the top edge — off-screen while scrolling, but plainly
+       * visible if the transform is still applied when the page is back at the
+       * top.
+       */}
+      <div ref={backdropRef} className="absolute -inset-y-[22%] inset-x-0 -z-20">
         <Image
           src="/images/hero-forest.webp"
           alt=""
