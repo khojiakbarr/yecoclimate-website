@@ -11,10 +11,13 @@ export function Logo({
   className = "",
   markClassName = "",
   width = 132,
+  priority = false,
 }: {
   className?: string;
   markClassName?: string;
   width?: number;
+  /** Set where the mark is part of the first paint, such as the header. */
+  priority?: boolean;
 }) {
   return (
     <Link
@@ -22,7 +25,7 @@ export function Logo({
       aria-label="YECO CLIMATE"
       className={`inline-flex text-content transition-opacity duration-200 hover:opacity-80 ${className}`}
     >
-      <LogoMark width={width} className={markClassName} />
+      <LogoMark width={width} className={markClassName} priority={priority} />
     </Link>
   );
 }

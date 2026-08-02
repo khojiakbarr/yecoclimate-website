@@ -60,8 +60,9 @@ export function Header() {
     >
       <div className="mx-auto flex h-18 w-full max-w-[90rem] items-center justify-between gap-6 px-5 sm:px-8">
         <div className="flex items-center gap-2.5">
-          {/* Sized so the stacked mark clears the 4.5rem header with breathing room. */}
-          <Logo width={84} markClassName="w-[68px] sm:w-[84px]" />
+          {/* The mark is nearly as tall as it is wide, so these widths are what
+              keep it inside the 4.5rem bar with room to breathe. */}
+          <Logo width={58} markClassName="w-[50px] sm:w-[58px]" priority />
           <GermanTech />
         </div>
 

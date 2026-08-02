@@ -14,7 +14,6 @@ import {
   THEME_INIT_SCRIPT,
   ThemeProvider,
 } from "@/components/theme/theme-provider";
-import { LogoSprite } from "@/components/ui/logo-mark";
 import { THEME_COLOR } from "@/config/site";
 import { routing, type Locale } from "@/i18n/routing";
 import { muller, unbounded } from "@/lib/fonts";
@@ -92,7 +91,6 @@ export default async function LocaleLayout({
             >
               {t("skipToContent")}
             </a>
-            <LogoSprite />
             <Preloader />
             <SmoothAnchors />
             <Header />
