@@ -15,6 +15,20 @@ export function absoluteUrl(locale: Locale, path = ""): string {
   return `${SITE_URL}${localePath(locale, path)}`;
 }
 
+/**
+ * Share card shown by Telegram, Facebook, X and the rest.
+ *
+ * A committed file rather than a per-request render: link crawlers time out
+ * quickly and cache the result hard, so there is nothing to gain from
+ * generating it on the fly. Rebuild it with `node scripts/build-og-image.mjs`.
+ */
+const OG_IMAGE = {
+  url: "/og.jpg",
+  width: 1200,
+  height: 630,
+  alt: SITE_NAME,
+} as const;
+
 type BuildMetadataOptions = {
   locale: Locale;
   title: string;
@@ -68,11 +82,13 @@ export function buildMetadata({
       description,
       url: canonical,
       locale,
+      images: [OG_IMAGE],
     },
     twitter: {
       card: "summary_large_image",
       title,
       description,
+      images: [OG_IMAGE.url],
     },
     robots: noIndex ? { index: false, follow: false } : { index: true, follow: true },
   };
