@@ -1,6 +1,10 @@
 import type { Metadata } from "next";
 
-import { SITE_NAME, SITE_URL } from "@/config/site";
+import {
+  GOOGLE_SITE_VERIFICATION,
+  SITE_NAME,
+  SITE_URL,
+} from "@/config/site";
 import { routing, type Locale } from "@/i18n/routing";
 
 /** Builds the path for a locale, honouring the prefix-free default locale. */
@@ -109,6 +113,9 @@ export function buildMetadata({
       description,
       images: [OG_IMAGE.url],
     },
+    // Emitted on every page rather than the home page alone, so verification
+    // survives whichever URL Search Console is pointed at.
+    verification: { google: GOOGLE_SITE_VERIFICATION },
     robots: noIndex ? { index: false, follow: false } : { index: true, follow: true },
   };
 }
