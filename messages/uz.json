@@ -7,7 +7,7 @@
     },
     "catalogIndex": {
       "title": "Mahsulotlar katalogi",
-      "description": "YECO CLIMATE mahsulotlari: uy va sanoat issiqlik nasoslari, issiqlik nasosli suv isitkichlar, bufer sig'imlar va kosvenniy boylerlar — to'liq texnik xususiyatlari bilan."
+      "description": "YECO CLIMATE mahsulotlari: uy va sanoat issiqlik nasoslari, issiqlik nasosli suv isitkichlar, bufer tanklar va kosvenniy boylerlar — to'liq texnik xususiyatlari bilan."
     },
     "description": "Uy va biznes uchun energiya tejamkor issiqlik nasoslari: isitish, sovutish va issiq suv bitta tizimda. R290 va R32 xladagentli modellar, Full DC Inverter, 39 dB dan past shovqin. O'rnatish, servis va kafolat."
   },
@@ -144,7 +144,7 @@
         }
       },
       "buffer-tanks": {
-        "name": "Bufer sig'imlar",
+        "name": "Bufer tanklar",
         "short": "80–1000 L",
         "tagline": "Tizim barqarorligi uchun",
         "description": "Zanglamas po'latdan (SUS304) tayyorlangan bufer baklar. Qurilmaning yoqilib-o'chish chastotasini kamaytiradi, xizmat muddatini uzaytiradi va tizimdan havoni avtomatik chiqaradi.",
@@ -174,7 +174,7 @@
       "commercialR290": "R290 sanoat seriyasi",
       "commercialR32": "R32 sanoat seriyasi",
       "waterHeaterR290": "R290 suv isitkichlar",
-      "bufferTanks": "Bufer sig'imlar",
+      "bufferTanks": "Bufer tanklar",
       "boilerSingleCoil": "1 zmeevikli boyler",
       "boilerDoubleCoil": "2 zmeevikli boyler",
       "boilerCombined": "2v1 bufer + boyler"
