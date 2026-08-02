@@ -24,11 +24,12 @@
     "switchToLight": "Switch to light theme",
     "switchToDark": "Switch to dark theme",
     "language": "Language",
-    "callUs": "Call us"
+    "callUs": "Call us",
+    "germanTech": "German Technology"
   },
   "hero": {
     "eyebrow": "Air-to-water heat pumps",
-    "title": "<accent>Heat</accent> for your home, taken from nature",
+    "title": "<accent>Climate</accent> for your home, taken from nature",
     "subtitle": "Heating, cooling and hot water from a single unit. R290 and R32 models, Full DC Inverter technology and steady operation down to −38 °C depending on the model.",
     "primaryCta": "View catalogue",
     "secondaryCta": "Free consultation",
@@ -43,13 +44,13 @@
   "stats": {
     "heading": "In numbers",
     "items": {
-      "followers": {
-        "value": 20000,
-        "suffix": "+",
-        "label": "Instagram followers"
+      "warranty": {
+        "value": 2,
+        "suffix": "",
+        "label": "Years of guaranteed service"
       },
       "saving": {
-        "value": 30,
+        "value": 70,
         "suffix": "%",
         "label": "Energy saved"
       },
@@ -59,7 +60,7 @@
         "label": "Minimum noise level"
       },
       "temperature": {
-        "value": -25,
+        "value": -35,
         "suffix": " °C",
         "label": "Stable operation down to"
       }
@@ -79,7 +80,7 @@
         "text": "A COP of up to 5.2: consume 1 kW and get up to 5 kW of heat. An electric boiler is always stuck at a ratio of one to one."
       },
       "ecology": {
-        "title": "No gas, no exhaust",
+        "title": "No flame, no smoke",
         "text": "There is no combustion, so no flue and no gas line are needed and there is no fire risk. The R290 refrigerant has a global warming potential of just 3."
       },
       "comfort": {
@@ -91,7 +92,7 @@
   "catalog": {
     "eyebrow": "Products",
     "title": "The YECO CLIMATE catalogue",
-    "lead": "From 12 kW for a private house to 210 kW for industrial sites. Full technical specifications for every model.",
+    "lead": "From 12 kW for a private house to 320 kW R410 refrigerant for industrial sites. Full technical specifications for every model.",
     "viewAll": "Full catalogue",
     "viewCategory": "Learn more",
     "downloadPdf": "Catalogue (PDF, in Russian)",
@@ -115,7 +116,7 @@
           "ecoRefrigerant": "R290 and R32 refrigerants",
           "inverterSaving": "Inverter — 30% savings",
           "quiet": "From 39 dB",
-          "lowTemp": "Operates at −25 °C"
+          "lowTemp": "Operates at −38 °C"
         }
       },
       "commercial-heat-pumps": {
@@ -144,7 +145,7 @@
       },
       "buffer-tanks": {
         "name": "Buffer tanks",
-        "short": "60–500 L",
+        "short": "80–1000 L",
         "tagline": "For a stable system",
         "description": "Buffer tanks made of SUS304 stainless steel. They cut how often the equipment cycles, extend its service life and vent air from the system automatically.",
         "highlights": {
@@ -317,6 +318,7 @@
       "instagram": "Instagram",
       "youtube": "YouTube",
       "address": "Address",
+      "addressValue": "Tashkent, Jome bazaar",
       "viewOnMap": "View on map"
     }
   },

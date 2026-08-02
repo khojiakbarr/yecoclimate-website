@@ -7,7 +7,7 @@ import { useRef } from "react";
 import { countUp } from "@/lib/motion";
 import { useReveal } from "@/hooks/use-reveal";
 
-const STAT_KEYS = ["followers", "saving", "noise", "temperature"] as const;
+const STAT_KEYS = ["warranty", "saving", "noise", "temperature"] as const;
 
 /**
  * Headline figures, counted up as the strip scrolls into view.

@@ -102,7 +102,7 @@ export function Contact() {
               <ContactRow
                 icon="arrow"
                 label={t("channels.address")}
-                value={t("channels.viewOnMap")}
+                value={t("channels.addressValue")}
                 href={CONTACTS.maps.href}
                 external
               />

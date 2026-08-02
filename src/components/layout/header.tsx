@@ -6,6 +6,7 @@ import { useEffect, useState } from "react";
 import { LanguageSwitcher } from "@/components/layout/language-switcher";
 import { ThemeToggle } from "@/components/theme/theme-toggle";
 import { ButtonLink } from "@/components/ui/button";
+import { GermanTech } from "@/components/ui/german-tech";
 import { Logo } from "@/components/ui/logo";
 import { CONTACTS } from "@/config/contacts";
 import { Link } from "@/i18n/routing";
@@ -58,8 +59,11 @@ export function Header() {
       }`}
     >
       <div className="mx-auto flex h-18 w-full max-w-[90rem] items-center justify-between gap-6 px-5 sm:px-8">
-        {/* Sized so the stacked mark clears the 4.5rem header with breathing room. */}
-        <Logo width={84} markClassName="w-[68px] sm:w-[84px]" />
+        <div className="flex items-center gap-2.5">
+          {/* Sized so the stacked mark clears the 4.5rem header with breathing room. */}
+          <Logo width={84} markClassName="w-[68px] sm:w-[84px]" />
+          <GermanTech />
+        </div>
 
         <nav
           aria-label={t("menu")}

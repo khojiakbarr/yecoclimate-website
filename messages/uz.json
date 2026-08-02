@@ -24,11 +24,12 @@
     "switchToLight": "Yorug' rejimga o'tish",
     "switchToDark": "Qorong'i rejimga o'tish",
     "language": "Til",
-    "callUs": "Qo'ng'iroq qilish"
+    "callUs": "Qo'ng'iroq qilish",
+    "germanTech": "Nemis texnologiyasi"
   },
   "hero": {
     "eyebrow": "Havo-suv issiqlik nasoslari",
-    "title": "Uyingizga tabiatdan olingan <accent>issiqlik</accent>",
+    "title": "Uyingizga tabiatdan olingan <accent>klimat</accent>",
     "subtitle": "Bitta qurilma bilan isitish, sovutish va issiq suv. R290 va R32 xladagentli modellar, Full DC Inverter texnologiyasi va modelga qarab −38 °C gacha barqaror ishlash.",
     "primaryCta": "Katalogni ko'rish",
     "secondaryCta": "Bepul konsultatsiya",
@@ -43,13 +44,13 @@
   "stats": {
     "heading": "Raqamlarda",
     "items": {
-      "followers": {
-        "value": 20000,
-        "suffix": "+",
-        "label": "Instagram obunachilari"
+      "warranty": {
+        "value": 2,
+        "suffix": "",
+        "label": "Yillik kafolatlangan servis"
       },
       "saving": {
-        "value": 30,
+        "value": 70,
         "suffix": "%",
         "label": "Energiya tejamkorligi"
       },
@@ -59,7 +60,7 @@
         "label": "Minimal shovqin darajasi"
       },
       "temperature": {
-        "value": -25,
+        "value": -35,
         "suffix": " °C",
         "label": "Barqaror ishlash harorati"
       }
@@ -79,7 +80,7 @@
         "text": "COP koeffitsienti 5.2 gacha: 1 kVt iste'mol qilib 5 kVt gacha issiqlik olasiz. Elektr qozonda bu ko'rsatkich har doim 1 ga teng."
       },
       "ecology": {
-        "title": "Gaz yo'q, tutun yo'q",
+        "title": "Alanga yo'q, tutun yo'q",
         "text": "Yonish jarayoni bo'lmagani uchun mo'ri, gaz quvuri va yong'in xavfi yo'q. R290 xladagentining global isitish potensiali atigi 3 ga teng."
       },
       "comfort": {
@@ -91,7 +92,7 @@
   "catalog": {
     "eyebrow": "Mahsulotlar",
     "title": "YECO CLIMATE katalogi",
-    "lead": "Uy uchun 12 kVt dan sanoat obyektlari uchun 210 kVt gacha. Har bir modelning to'liq texnik xususiyatlari.",
+    "lead": "Uy uchun 12 kVt dan sanoat obyektlari uchun 320 kVt R410 frion gacha. Har bir modelning to'liq texnik xususiyatlari.",
     "viewAll": "Butun katalog",
     "viewCategory": "Batafsil",
     "downloadPdf": "Katalog (PDF, rus tilida)",
@@ -115,7 +116,7 @@
           "ecoRefrigerant": "R290 va R32 xladagent",
           "inverterSaving": "Inverter — 30% tejamkorlik",
           "quiet": "39 dB dan boshlab",
-          "lowTemp": "−25 °C da ishlaydi"
+          "lowTemp": "−38 °C da ishlaydi"
         }
       },
       "commercial-heat-pumps": {
@@ -144,7 +145,7 @@
       },
       "buffer-tanks": {
         "name": "Bufer sig'imlar",
-        "short": "60–500 L",
+        "short": "80–1000 L",
         "tagline": "Tizim barqarorligi uchun",
         "description": "Zanglamas po'latdan (SUS304) tayyorlangan bufer baklar. Qurilmaning yoqilib-o'chish chastotasini kamaytiradi, xizmat muddatini uzaytiradi va tizimdan havoni avtomatik chiqaradi.",
         "highlights": {
@@ -317,6 +318,7 @@
       "instagram": "Instagram",
       "youtube": "YouTube",
       "address": "Manzil",
+      "addressValue": "Toshkent, Jome bozori",
       "viewOnMap": "Xaritada ko'rish"
     }
   },
