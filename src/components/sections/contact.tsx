@@ -109,9 +109,11 @@ export function Contact() {
             </ul>
           </div>
 
-          <div className="surface-card p-6 sm:p-8" data-reveal>
+          {/* Both columns stretch to the taller one; without this the form card
+              ran out of content partway down and left the rest of it empty. */}
+          <div className="surface-card flex flex-col p-6 sm:p-8" data-reveal>
             {status === "success" ? (
-              <div className="flex min-h-[24rem] flex-col items-center justify-center gap-4 text-center">
+              <div className="flex min-h-[24rem] flex-1 flex-col items-center justify-center gap-4 text-center">
                 <span className="grid size-14 place-items-center rounded-full bg-brand-500/15 text-brand-400">
                   <Icon name="check" className="size-7" strokeWidth={2} />
                 </span>
@@ -131,7 +133,7 @@ export function Contact() {
               <form
                 onSubmit={handleSubmit(onSubmit)}
                 noValidate
-                className="flex flex-col gap-5"
+                className="flex flex-1 flex-col gap-5"
               >
                 <TextField
                   id="lead-name"
@@ -153,6 +155,7 @@ export function Contact() {
                 />
                 <TextAreaField
                   id="lead-message"
+                  grow
                   label={t("form.message")}
                   hint={t("form.optional")}
                   placeholder={t("form.messagePlaceholder")}

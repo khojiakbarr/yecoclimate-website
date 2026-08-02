@@ -8,6 +8,8 @@ type FieldShellProps = {
   htmlFor: string;
   error?: string;
   hint?: string;
+  /** Lets the field absorb spare height in a stretched form. */
+  grow?: boolean;
   children: ReactNode;
 };
 
@@ -17,10 +19,11 @@ function FieldShell({
   htmlFor,
   error,
   hint,
+  grow = false,
   children,
 }: FieldShellProps) {
   return (
-    <div className="flex flex-col gap-2">
+    <div className={`flex flex-col gap-2 ${grow ? "min-h-0 flex-1" : ""}`}>
       <label
         htmlFor={htmlFor}
         className="flex items-baseline gap-2 text-sm font-semibold text-content"
@@ -81,6 +84,7 @@ export function TextAreaField({
   error,
   hint,
   id,
+  grow = false,
   className = "",
   ...props
 }: {
@@ -88,17 +92,25 @@ export function TextAreaField({
   error?: string;
   hint?: string;
   id: string;
+  /** Fills the leftover height instead of leaving the form card part empty. */
+  grow?: boolean;
 } & ComponentPropsWithoutRef<"textarea">) {
   return (
-    <FieldShell label={label} htmlFor={id} error={error} hint={hint}>
+    <FieldShell
+      label={label}
+      htmlFor={id}
+      error={error}
+      hint={hint}
+      grow={grow}
+    >
       <textarea
         id={id}
         rows={4}
         aria-invalid={error ? true : undefined}
         aria-describedby={error ? `${id}-error` : undefined}
         className={`${CONTROL_CLASSES} resize-y py-3 ${
-          error ? "border-red-400/70" : "border-line"
-        } ${className}`}
+          grow ? "min-h-[7rem] flex-1" : ""
+        } ${error ? "border-red-400/70" : "border-line"} ${className}`}
         {...props}
       />
     </FieldShell>
