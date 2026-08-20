@@ -14,7 +14,7 @@ Verified 2026-08-01:
 | Nameservers | Set to Cloudflare (`savanna` / `yichun`) at ahost; whois still shows `NS1–NS8.UZ` |
 | Cloudflare zone | Status **pending** until the registry activates and the change propagates |
 | DNS records | Created — `A` on the apex and `www`, both `76.76.21.21`, proxy off |
-| amoCRM | Not configured — the form returns a handled error |
+| amoCRM | **Configured** — long-lived token (expires 2031-08-19) in production env; verified end-to-end |
 
 Cloudflare already answers correctly for the zone:
 
@@ -76,20 +76,16 @@ dig +short NS yecoclimate.uz && dig +short yecoclimate.uz
 The first command should report a valid configuration; the second should list
 the two Cloudflare nameservers and then Vercel's A record.
 
-### 4. Configure amoCRM
+### 4. amoCRM — done
 
-Issue a long-lived token in the amoCRM account (see README), then:
+The integration "YECO Climate sayt formasi" exists in the yeco.amocrm.ru
+account (external integration, no widget). Its long-lived token expires
+2031-08-19 and lives in the production env as `AMOCRM_ACCESS_TOKEN`, with
+`AMOCRM_BASE_URL=https://yeco.amocrm.ru`. Only production files leads —
+preview deployments answer `not_configured`.
 
-```bash
-npx vercel env add AMOCRM_BASE_URL production
-```
-
-```bash
-npx vercel env add AMOCRM_ACCESS_TOKEN production
-```
-
-Redeploy afterwards, and submit the contact form once to confirm the lead
-arrives.
+To rotate: amoМаркет → Установленные → the integration → Ключи и доступы →
+Сгенерировать токен, then update the env and redeploy.
 
 ### 5. Fill in the contact details
 
