@@ -967,9 +967,7 @@ const boilerCombined = {
 export const CATALOG: CatalogCategory[] = [
   {
     slug: "residential-heat-pumps",
-    // The render lifted from the PDF has the left-hand unit sliced off at the
-    // canvas edge; the hero render shows the same pair whole.
-    image: "/images/hero-unit.webp",
+    image: "/images/products/residential.webp",
     pdf: HEAT_PUMP_PDF,
     highlights: [
       { key: "ecoRefrigerant", icon: "leaf" },
