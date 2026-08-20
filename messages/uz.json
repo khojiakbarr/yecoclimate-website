@@ -267,8 +267,8 @@
         "answer": "Ha. R290 modellari suvni 75 °C gacha isitadi — bu an'anaviy radiator tizimlari uchun yetarli. Issiq pol tizimida esa 35 °C rejimi ishlatiladi va bu holda tejamkorlik yanada yuqori bo'ladi."
       },
       {
-        "question": "O'rnatish va kafolat qanday?",
-        "answer": "Qurilmani o'zimiz yetkazib beramiz va to'liq o'rnatib, ishga tushirib beramiz. Kafolat va keyingi servis xizmati ta'minlanadi — shartlar model va obyektga qarab belgilanadi."
+        "question": "Yetkazib berish va o'rnatish qanday?",
+        "answer": "Mahsulot narxiga yetkazib berish va o'rnatish xizmatlari kiritilmagan. Agar o'rnatish zarur bo'lsa, siz uchun ushbu yo'nalishda ishlaydigan tajribali ustalar bilan bog'lab beramiz — o'rnatish xizmati usta bilan alohida kelishiladi. Shu tarzda mahsulotni tanlashdan tortib o'rnatishgacha bo'lgan jarayonda kerakli yordamni taqdim etamiz."
       },
       {
         "question": "Bufer bak va boyler shartmi?",
@@ -317,8 +317,10 @@
       "telegram": "Telegram",
       "instagram": "Instagram",
       "youtube": "YouTube",
-      "address": "Manzil",
-      "addressValue": "Toshkent, Jome bozori",
+      "addressTashkent": "Manzil — Toshkent",
+      "addressTashkentValue": "Jomiy bozor",
+      "addressAndijon": "Manzil — Andijon",
+      "addressAndijonValue": "Shahrixon tumani, YECO Climate ofisi",
       "viewOnMap": "Xaritada ko'rish"
     }
   },

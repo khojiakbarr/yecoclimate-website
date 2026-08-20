@@ -101,12 +101,20 @@ export function Footer() {
               </a>
             ) : null}
             <a
-              href={CONTACTS.maps.href}
+              href={CONTACTS.locations.tashkent.maps}
               target="_blank"
               rel="noreferrer noopener"
               className="text-sm text-content-muted transition-colors hover:text-brand-400"
             >
-              {channels("viewOnMap")}
+              {channels("addressTashkentValue")}
+            </a>
+            <a
+              href={CONTACTS.locations.andijon.maps}
+              target="_blank"
+              rel="noreferrer noopener"
+              className="text-sm text-content-muted transition-colors hover:text-brand-400"
+            >
+              {channels("addressAndijonValue")}
             </a>
           </div>
         </div>

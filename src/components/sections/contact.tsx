@@ -101,9 +101,16 @@ export function Contact() {
               />
               <ContactRow
                 icon="arrow"
-                label={t("channels.address")}
-                value={t("channels.addressValue")}
-                href={CONTACTS.maps.href}
+                label={t("channels.addressTashkent")}
+                value={t("channels.addressTashkentValue")}
+                href={CONTACTS.locations.tashkent.maps}
+                external
+              />
+              <ContactRow
+                icon="arrow"
+                label={t("channels.addressAndijon")}
+                value={t("channels.addressAndijonValue")}
+                href={CONTACTS.locations.andijon.maps}
                 external
               />
             </ul>

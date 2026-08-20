@@ -26,18 +26,26 @@ export const CONTACTS = {
     handle: "@Yecoclimate_uz",
     href: "https://www.youtube.com/@Yecoclimate_uz",
   },
-  maps: {
-    href: "https://maps.app.goo.gl/v3xUDNJrpuHatzXs8",
-    /** Coordinates read off the shared Google Maps pin. */
-    latitude: 41.35375,
-    longitude: 69.255222,
-  },
   /**
-   * Machine-readable address for the LocalBusiness schema. The displayed
-   * version is translated per locale under `contact.address`; this stays in one
-   * language because structured data is read by crawlers, not visitors.
+   * Two premises: the Tashkent shop and the Andijon office. Tashkent is the
+   * primary for the LocalBusiness schema; both are shown in the contact block
+   * and the footer. Street addresses stay untranslated here — structured data
+   * is read by crawlers, the displayed versions live in the message files.
    */
-  streetAddress: "Jome bozori",
+  locations: {
+    tashkent: {
+      maps: "https://maps.app.goo.gl/v3xUDNJrpuHatzXs8",
+      latitude: 41.35375,
+      longitude: 69.255222,
+      streetAddress: "Jomiy bozor",
+    },
+    andijon: {
+      maps: "https://www.google.com/maps?q=40.671802,72.067353",
+      latitude: 40.671802,
+      longitude: 72.067353,
+      streetAddress: "Shahrixon tumani",
+    },
+  },
   /** Pending from the client. */
   email: null as string | null,
   openingHours: null as string | null,

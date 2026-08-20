@@ -35,15 +35,12 @@ export function organizationSchema(locale: Locale, description: string) {
       "@type": "PostalAddress",
       addressLocality: "Tashkent",
       addressCountry: "UZ",
-      // Street address is pending from the client; omitted rather than faked.
-      ...(CONTACTS.streetAddress
-        ? { streetAddress: CONTACTS.streetAddress }
-        : {}),
+      streetAddress: CONTACTS.locations.tashkent.streetAddress,
     },
     geo: {
       "@type": "GeoCoordinates",
-      latitude: CONTACTS.maps.latitude,
-      longitude: CONTACTS.maps.longitude,
+      latitude: CONTACTS.locations.tashkent.latitude,
+      longitude: CONTACTS.locations.tashkent.longitude,
     },
     areaServed: { "@type": "Country", name: "Uzbekistan" },
     ...(CONTACTS.email ? { email: CONTACTS.email } : {}),

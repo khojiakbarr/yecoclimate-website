@@ -267,8 +267,8 @@
         "answer": "Yes. R290 models heat water to 75 °C, which is enough for conventional radiator systems. Underfloor heating runs at 35 °C, where efficiency is higher still."
       },
       {
-        "question": "How do installation and warranty work?",
-        "answer": "We deliver the equipment ourselves and carry out the full installation and commissioning. Warranty and follow-up servicing are provided; terms depend on the model and the site."
+        "question": "How do delivery and installation work?",
+        "answer": "Delivery and installation are not included in the product price. If installation is needed, we will put you in touch with experienced installers working in this field — the installation service is agreed with the installer directly. This way we support you at every step, from choosing the product to having it installed."
       },
       {
         "question": "Are a buffer tank and a boiler mandatory?",
@@ -317,8 +317,10 @@
       "telegram": "Telegram",
       "instagram": "Instagram",
       "youtube": "YouTube",
-      "address": "Address",
-      "addressValue": "Tashkent, Jome bazaar",
+      "addressTashkent": "Address — Tashkent",
+      "addressTashkentValue": "Jomiy bazaar",
+      "addressAndijon": "Address — Andijan",
+      "addressAndijonValue": "Shahrixon district, YECO Climate office",
       "viewOnMap": "View on map"
     }
   },
