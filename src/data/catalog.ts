@@ -967,7 +967,7 @@ const boilerCombined = {
 export const CATALOG: CatalogCategory[] = [
   {
     slug: "residential-heat-pumps",
-    image: "/images/products/residential.webp",
+    image: "/images/products/residential-duo.webp",
     pdf: HEAT_PUMP_PDF,
     highlights: [
       { key: "ecoRefrigerant", icon: "leaf" },
