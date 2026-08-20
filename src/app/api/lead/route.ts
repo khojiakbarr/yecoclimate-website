@@ -1,17 +1,24 @@
 import { NextResponse } from "next/server";
 
 import { leadSchema } from "@/lib/lead-schema";
+import { SITE_URL } from "@/config/site";
 
 /**
- * Receives contact-form submissions and forwards them to Telegram.
+ * Receives contact-form submissions and files them into amoCRM/Kommo as
+ * unsorted form leads ("Неразобранное").
  *
- * The bot token never reaches the browser: the form posts here and this handler
- * calls the Telegram Bot API server-side. Every other route on the site is
+ * The access token never reaches the browser: the form posts here and this
+ * handler calls the amoCRM API server-side. Every other route on the site is
  * statically generated; this is the only dynamic endpoint.
  *
  * Required environment variables:
- * - `TELEGRAM_BOT_TOKEN` — token from @BotFather
- * - `TELEGRAM_CHAT_ID`   — chat or group that should receive the leads
+ * - `AMOCRM_BASE_URL`     — account origin, e.g. https://yecoclimate.amocrm.ru
+ *                           (or .kommo.com)
+ * - `AMOCRM_ACCESS_TOKEN` — long-lived token from the account's integration
+ *                           settings
+ * Optional:
+ * - `AMOCRM_PIPELINE_ID`  — pipeline whose unsorted section receives the lead;
+ *                           the account default when omitted
  */
 export async function POST(request: Request) {
   let payload: unknown;
@@ -35,58 +42,73 @@ export async function POST(request: Request) {
     return NextResponse.json({ ok: true });
   }
 
-  const token = process.env.TELEGRAM_BOT_TOKEN;
-  const chatId = process.env.TELEGRAM_CHAT_ID;
+  const baseUrl = process.env.AMOCRM_BASE_URL?.replace(/\/$/, "");
+  const accessToken = process.env.AMOCRM_ACCESS_TOKEN;
+  const pipelineId = Number(process.env.AMOCRM_PIPELINE_ID) || undefined;
 
-  if (!token || !chatId) {
-    console.error("Telegram credentials are not configured");
+  if (!baseUrl || !accessToken) {
+    console.error("amoCRM credentials are not configured");
     return NextResponse.json({ error: "not_configured" }, { status: 500 });
   }
 
   const { name, phone, message, locale } = parsed.data;
-  const text = [
-    "🔔 <b>Yangi ariza — yecoclimate.uz</b>",
-    "",
-    `👤 <b>Ism:</b> ${escapeHtml(name)}`,
-    `📞 <b>Telefon:</b> ${escapeHtml(phone)}`,
-    message ? `💬 <b>Xabar:</b> ${escapeHtml(message)}` : null,
-    locale ? `🌐 <b>Til:</b> ${escapeHtml(locale)}` : null,
+
+  // The message rides in the lead name: unsorted items cannot carry notes, and
+  // custom field ids differ per account — the name is what sales reads first in
+  // the unsorted list anyway.
+  const leadName = [
+    `Saytdan ariza — ${name}`,
+    message ? message.slice(0, 120) : null,
   ]
     .filter(Boolean)
-    .join("\n");
+    .join(" · ");
+
+  const body = [
+    {
+      source_name: "yecoclimate.uz",
+      source_uid: "yecoclimate-website-contact-form",
+      created_at: Math.floor(Date.now() / 1000),
+      ...(pipelineId ? { pipeline_id: pipelineId } : {}),
+      _embedded: {
+        leads: [{ name: leadName }],
+        contacts: [
+          {
+            name,
+            custom_fields_values: [
+              { field_code: "PHONE", values: [{ value: phone }] },
+            ],
+          },
+        ],
+      },
+      metadata: {
+        form_id: "contact",
+        form_name: `Kontakt forma (${locale ?? "uz"})`,
+        form_page: SITE_URL,
+        ip: request.headers.get("x-forwarded-for")?.split(",")[0] ?? "0.0.0.0",
+        form_sent_at: Math.floor(Date.now() / 1000),
+        referer: request.headers.get("referer") ?? SITE_URL,
+      },
+    },
+  ];
 
   try {
-    const response = await fetch(
-      `https://api.telegram.org/bot${token}/sendMessage`,
-      {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          chat_id: chatId,
-          text,
-          parse_mode: "HTML",
-          disable_web_page_preview: true,
-        }),
+    const response = await fetch(`${baseUrl}/api/v4/leads/unsorted/forms`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${accessToken}`,
       },
-    );
+      body: JSON.stringify(body),
+    });
 
     if (!response.ok) {
-      console.error("Telegram API rejected the message", await response.text());
+      console.error("amoCRM rejected the lead", response.status, await response.text());
       return NextResponse.json({ error: "delivery_failed" }, { status: 502 });
     }
   } catch (error) {
-    console.error("Could not reach the Telegram API", error);
+    console.error("Could not reach the amoCRM API", error);
     return NextResponse.json({ error: "delivery_failed" }, { status: 502 });
   }
 
   return NextResponse.json({ ok: true });
-}
-
-/** Escapes the four characters Telegram's HTML parse mode treats as markup. */
-function escapeHtml(value: string): string {
-  return value
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;");
 }

@@ -23,7 +23,7 @@ export const leadSchema = z.object({
     .min(1, "phoneRequired")
     .regex(PHONE_PATTERN, "phoneInvalid"),
   message: z.string().trim().max(1000, "messageTooLong").optional(),
-  /** Locale the visitor was browsing in, included in the Telegram notification. */
+  /** Locale the visitor was browsing in, recorded on the CRM lead. */
   locale: z.string().max(5).optional(),
   /** Honeypot: real visitors never fill this hidden field. */
   company: z.string().max(0).optional(),

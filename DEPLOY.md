@@ -14,7 +14,7 @@ Verified 2026-08-01:
 | Nameservers | Set to Cloudflare (`savanna` / `yichun`) at ahost; whois still shows `NS1–NS8.UZ` |
 | Cloudflare zone | Status **pending** until the registry activates and the change propagates |
 | DNS records | Created — `A` on the apex and `www`, both `76.76.21.21`, proxy off |
-| Telegram | Not configured — the form returns a handled error |
+| amoCRM | Not configured — the form returns a handled error |
 
 Cloudflare already answers correctly for the zone:
 
@@ -76,16 +76,16 @@ dig +short NS yecoclimate.uz && dig +short yecoclimate.uz
 The first command should report a valid configuration; the second should list
 the two Cloudflare nameservers and then Vercel's A record.
 
-### 4. Configure Telegram
+### 4. Configure amoCRM
 
-Create the bot and read the chat id (see README), then:
+Issue a long-lived token in the amoCRM account (see README), then:
 
 ```bash
-npx vercel env add TELEGRAM_BOT_TOKEN production
+npx vercel env add AMOCRM_BASE_URL production
 ```
 
 ```bash
-npx vercel env add TELEGRAM_CHAT_ID production
+npx vercel env add AMOCRM_ACCESS_TOKEN production
 ```
 
 Redeploy afterwards, and submit the contact form once to confirm the lead

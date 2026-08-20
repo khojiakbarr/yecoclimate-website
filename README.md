@@ -11,7 +11,7 @@ a Tashkent-based supplier of air-to-water heat pumps.
 | Styling | Tailwind CSS v4 with design tokens in `globals.css` |
 | i18n | `next-intl` — Uzbek (default, no prefix), Russian (`/ru`), English (`/en`) |
 | Animation | GSAP + ScrollTrigger (no scroll smoother) |
-| Forms | react-hook-form + zod, delivered to Telegram |
+| Forms | react-hook-form + zod, filed into amoCRM as unsorted leads |
 | Hosting | Vercel |
 
 Every page is pre-rendered: 3 locales × (home + catalogue index + 5 category
@@ -33,31 +33,32 @@ npm run build && npm run start
 ## Environment
 
 Copy `.env.example` to `.env.local` and fill it in. Nothing is required for local
-development; the contact form returns a handled error until Telegram is wired up.
+development; the contact form returns a handled error until the CRM is wired up.
 
 | Variable | Purpose |
 | --- | --- |
 | `NEXT_PUBLIC_SITE_URL` | Canonical origin for metadata, sitemap and JSON-LD |
-| `TELEGRAM_BOT_TOKEN` | Bot token from @BotFather |
-| `TELEGRAM_CHAT_ID` | Chat or group that receives the leads |
+| `AMOCRM_BASE_URL` | Account origin, e.g. `https://<subdomain>.amocrm.ru` |
+| `AMOCRM_ACCESS_TOKEN` | Long-lived token from the account's integration settings |
+| `AMOCRM_PIPELINE_ID` | Optional — pipeline whose unsorted section receives the lead |
 
-### Wiring up Telegram (about five minutes)
+### Wiring up amoCRM (about five minutes)
 
-1. Message [@BotFather](https://t.me/BotFather) → `/newbot`, follow the prompts,
-   copy the token.
-2. Create a group for incoming leads (or use a direct chat) and add the bot to it.
-3. Send any message in that chat, then open
-   `https://api.telegram.org/bot<TOKEN>/getUpdates` and copy
-   `result[0].message.chat.id`. Group ids are negative — keep the minus sign.
-4. Add both values in Vercel → Project → Settings → Environment Variables, then
+1. In the amoCRM account: Настройки → Интеграции → создать интеграцию, and issue
+   a long-lived token (долгосрочный токен) for it.
+2. Set `AMOCRM_BASE_URL` to the account origin (the address you see in the
+   browser, without any path).
+3. Add both values in Vercel → Project → Settings → Environment Variables, then
    redeploy.
+4. Submissions land in **Неразобранное** as form leads, with the contact's name
+   and phone attached; the visitor's message rides in the lead name.
 
 ## Project layout
 
 ```
 src/
 ├── app/[locale]/          # Localised routes — home, catalog, catalog/[category]
-├── app/api/lead/          # Contact form → Telegram
+├── app/api/lead/          # Contact form → amoCRM
 ├── components/
 │   ├── catalog/           # Spec table
 │   ├── layout/            # Header, footer, language switcher
@@ -90,7 +91,7 @@ values with the client before changing them.
 
 - Street address, e-mail and opening hours — `src/config/contacts.ts` (currently
   `null`, and both the UI and the LocalBusiness schema omit them until filled in)
-- Telegram bot token and chat id
+- amoCRM base URL and long-lived token
 - The `yecoclimate.uz` domain
 
 ## Fonts
