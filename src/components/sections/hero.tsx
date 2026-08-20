@@ -206,19 +206,24 @@ export function Hero() {
             beside the headline on short phones rather than running off. */}
         <div
           ref={unitRef}
-          className="relative mx-auto max-h-[30svh] w-full max-w-[19rem] sm:max-h-[38svh] sm:max-w-md lg:max-h-none lg:max-w-2xl"
+          className="relative mx-auto max-h-[30svh] w-full max-w-[22rem] sm:max-h-[38svh] sm:max-w-lg lg:max-h-none lg:max-w-none"
         >
           <div
             aria-hidden="true"
             className="glow-brand absolute inset-x-6 top-1/4 -z-10 aspect-square rounded-full"
           />
+          {/* The full product family, recomposed from the individual renders to
+              match the catalogue's family shot — but on a transparent ground so
+              it sits on the forest. Rebuilt by scripts in the design archive;
+              the wide 1.95 aspect is why the column caps differ from a single
+              product render. */}
           <Image
-            src="/images/hero-unit.webp"
+            src="/images/hero-family.webp"
             alt="YECO CLIMATE"
-            width={1021}
-            height={765}
+            width={1920}
+            height={948}
             priority
-            sizes="(max-width: 1024px) 90vw, 45vw"
+            sizes="(max-width: 1024px) 90vw, 50vw"
             className="mx-auto max-h-[30svh] w-full object-contain drop-shadow-[0_32px_64px_rgb(0_0_0/0.45)] sm:max-h-[38svh] lg:max-h-none lg:h-auto"
           />
         </div>
