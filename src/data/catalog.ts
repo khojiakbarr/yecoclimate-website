@@ -466,7 +466,7 @@ const residentialR32 = {
 const commercialR290 = {
   id: "r290",
   nameKey: "commercialR290",
-  image: "/images/products/commercial-r290.webp",
+  image: "/images/products/commercial.webp",
   columns: [
     { label: "50 kW", code: "GSHVTV-50AA1" },
     { label: "75 kW", code: "GSHVTV-75AA1" },
@@ -583,7 +583,7 @@ const commercialR290 = {
 const commercialR32 = {
   id: "r32",
   nameKey: "commercialR32",
-  image: "/images/products/commercial-r32.webp",
+  image: "/images/products/commercial.webp",
   columns: [
     { label: "50 kW", code: "GSHVTV-50BA1" },
     { label: "100 kW", code: "GSHVTV-100BA1" },
@@ -981,7 +981,7 @@ export const CATALOG: CatalogCategory[] = [
   },
   {
     slug: "commercial-heat-pumps",
-    image: "/images/products/commercial-r290.webp",
+    image: "/images/products/commercial.webp",
     pdf: HEAT_PUMP_PDF,
     highlights: [
       { key: "highCapacity", icon: "bolt" },
